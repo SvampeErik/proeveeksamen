@@ -328,3 +328,23 @@ renderTransaktioner();
 
 // Viser opsparingen, når hjemmesiden åbnes
 renderOpsparing();
+
+// 9. NAVIGATION MELLEM SIDER //
+
+// FUNKTION: Viser den valgte side
+function visSide(sideId) {
+
+    // Finder alle sektioner med klassen "side"
+    let sider = document.querySelectorAll(".side");
+
+    // Skjuler alle sider
+    for (let side of sider) {
+        side.style.display = "none";
+    }
+
+    // Viser den valgte side
+    document.getElementById(sideId).style.display = "block";
+}
+
+// Viser velkomstsiden, når hjemmesiden åbnes
+visSide("velkomst");
