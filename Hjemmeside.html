@@ -9,7 +9,7 @@
     <title>BudgetBaddie</title>
 
     <!-- Logo i browserfanen -->
-    <link rel="icon" href="Budget Baddie Money Logo.jpeg" type="image/jpeg">
+    <link rel="icon" href="ØkonomiKompasset-logo.jpeg" type="image/jpeg">
 
     <!-- Forbinder HTML med CSS -->
     <link rel="stylesheet" href="Design.css">
@@ -21,18 +21,40 @@
 <body>
 
     <!-- 1. NAVIGATIONSBAR -->
+<!-- 1. NAVIGATIONSBAR -->
 
-    <header class="navbar">
+<header class="navbar">
 
-        <h1>Budget Baddie</h1>
-        <h2>Mit overblik</h2>
+    <div id="icon">
+        <img src="ØkonomiKompasset-logo.png"
+             alt="ØkonomiKompasset logo">
+    </div>
 
-        <!-- Logo -->
-        <div id="icon">
-            <img src="Budget Baddie Money Logo.jpeg" alt="BudgetBaddie logo">
-        </div>
+    <h1>ØkonomiKompasset</h1>
 
-    </header>
+    <nav>
+        <button onclick="visSide('forside')">
+            Forside
+        </button>
+
+        <button onclick="visSide('budget')">
+            Mit budget
+        </button>
+
+        <button onclick="visSide('maanedsoversigt')">
+            Månedsoversigt
+        </button>
+
+        <button onclick="visSide('opsparing')">
+            Opsparing
+        </button>
+
+        <button onclick="visSide('del-regningen')">
+            Del regningen
+        </button>
+    </nav>
+
+</header>
 
 
     <!-- 2. HJEMMESIDENS HOVEDINDHOLD -->
