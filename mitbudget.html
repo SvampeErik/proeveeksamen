@@ -52,6 +52,52 @@
 
     </header>
 
+        <!-- 4.1 NY POSTERING -->
+
+                <section class="beregner">
+
+                    <h2>Ny postering</h2>
+
+                    <!-- INDTÆGTER -->
+                    <section class="indtaegter">
+
+                        <h3>Indtægter</h3>
+
+                        <!-- Input og kategori på samme række -->
+                        <div class="input-row">
+
+                            <input
+                                type="number"
+                                id="indtaegt"
+                                placeholder="Indtast indtægt"
+                                min="0.01"
+                                step="0.01"
+                            >
+
+                            <select id="indtaegtKategori">
+                                <option value="SU">SU</option>
+                                <option value="Løn">Løn</option>
+                                <option value="Andet">Andet</option>
+                            </select>
+
+                        </div>
+
+                        <button id="tilfoejIndtaegt" type="button">
+                            Tilføj indtægt
+                        </button>
+
+                    </section>
+
+                     <!-- 4.2 MINE POSTERINGER -->
+
+                <section class="posteringer">
+
+                    <h2>Mine posteringer</h2>
+
+                    <!-- JavaScript indsætter transaktionerne i listen -->
+                    <ul id="transaktionListe"></ul>
+
+                </section>
 
 
      <!-- 5. FOOTER: FIRMAOPLYSNINGER -->

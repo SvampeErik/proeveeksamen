@@ -51,7 +51,6 @@ function renderBudget() {
     // LOOP: Gennemgår alle transaktioner
     for (const transaktion of transaktioner) {
 
-        // BETINGELSE: Undersøger transaktionens type
         if (transaktion.type === "indtægt") {
             indtaegter += transaktion.beloeb;
 
@@ -61,13 +60,30 @@ function renderBudget() {
     }
 
     // Beregner rådighedsbeløbet
-    // Opsparingen trækkes fra rådighedsbeløbet
     raadighed = indtaegter - udgifter - opsparet;
 
-    // DOM: Opdaterer budgetkortene i HTML
-    document.getElementById("samletIndtaegt").textContent = indtaegter;
-    document.getElementById("samletUdgift").textContent = udgifter;
-    document.getElementById("saldo").textContent = raadighed;
+    // DOM: Finder budgetkortene
+    let indtaegtKort = document.getElementById("samletIndtaegt");
+    let udgiftKort = document.getElementById("samletUdgift");
+    let saldoKort = document.getElementById("saldo");
+    let opsparingKort = document.getElementById("samletOpsparing");
+
+    // Opdaterer kortene, hvis de findes på siden
+    if (indtaegtKort) {
+        indtaegtKort.textContent = indtaegter;
+    }
+
+    if (udgiftKort) {
+        udgiftKort.textContent = udgifter;
+    }
+
+    if (saldoKort) {
+        saldoKort.textContent = raadighed;
+    }
+
+    if (opsparingKort) {
+        opsparingKort.textContent = opsparet;
+    }
 }
 
 // 4. FUNKTIONER TIL TRANSAKTIONER //
@@ -95,8 +111,12 @@ function tilfoejTransaktion(beloeb, type, kategori) {
 // FUNKTION: Viser transaktionerne på hjemmesiden
 function renderTransaktioner() {
 
-    // DOM: Finder listen i HTML
     const list = document.getElementById("transaktionListe");
+
+    // Stopper funktionen, hvis listen ikke findes
+    if (!list) {
+        return;
+    }
 
     // Tømmer den gamle liste
     list.innerHTML = "";
@@ -169,13 +189,19 @@ function fjernTransaktion(id) {
 // FUNKTION: Opdaterer progressbaren
 function renderOpsparing() {
 
-    // Viser det opsparede beløb og opsparingsmålet
+    // Gemmer opsparingen i browseren
+    localStorage.setItem("opsparet", opsparet);
+    localStorage.setItem("opsparingsmaal", opsparingsmaal);
+
+    // Stopper visningen, hvis elementerne ikke findes
+    if (!opsparingStatus || !progressBar || !progressText) {
+        return;
+    }
+
+    // Viser opsparet beløb og opsparingsmål
     opsparingStatus.textContent =
         opsparet + " / " + opsparingsmaal + " kr.";
 
-    // BETINGELSE: Hvis brugeren ikke har indtastet et mål
-    localStorage.setItem("opsparet", opsparet);
-    localStorage.setItem("opsparingsmaal", opsparingsmaal);
     if (opsparingsmaal === 0) {
 
         progressBar.style.height = "0%";
@@ -200,7 +226,7 @@ function renderOpsparing() {
 // 6. EVENTS: INDTÆGTER OG UDGIFTE //
 
 // EVENT: Når brugeren klikker på "Tilføj indtægt"
-indtaegtKnap.addEventListener("click", function () {
+indtaegtKnap?.addEventListener("click", function () {
 
     // Henter beløbet fra inputfeltet
     let beloeb = Number(indtaegtInput.value);
@@ -223,7 +249,7 @@ indtaegtKnap.addEventListener("click", function () {
 
 
 // EVENT: Når brugeren klikker på "Tilføj udgift"
-udgiftKnap.addEventListener("click", function () {
+udgiftKnap?.addEventListener("click", function () {
 
     let beloeb = Number(udgiftInput.value);
     let kategori = udgiftKategori.value;
@@ -243,7 +269,7 @@ udgiftKnap.addEventListener("click", function () {
 // 7. EVENTS: OPSPARING // 
 
 // EVENT: Gemmer brugerens opsparingsmål
-gemMaalKnap.addEventListener("click", function () {
+gemMaalKnap?.addEventListener("click", function () {
 
     let maal = Number(maalInput.value);
 
@@ -264,7 +290,7 @@ gemMaalKnap.addEventListener("click", function () {
 
 
 // EVENT: Indsætter penge på opsparingen
-tilfoejOpsparingKnap.addEventListener("click", function () {
+tilfoejOpsparingKnap?.addEventListener("click", function () {
 
     let beloeb = Number(opsparingInput.value);
 
@@ -290,7 +316,7 @@ tilfoejOpsparingKnap.addEventListener("click", function () {
 
 
 // EVENT: Hæver penge fra opsparingen
-haevOpsparingKnap.addEventListener("click", function () {
+haevOpsparingKnap?.addEventListener("click", function () {
 
     let beloeb = Number(opsparingInput.value);
 
@@ -329,22 +355,92 @@ renderTransaktioner();
 // Viser opsparingen, når hjemmesiden åbnes
 renderOpsparing();
 
-// 9. NAVIGATION MELLEM SIDER //
+// 9. FUNKTION TIL UDGIFTSFORDELING //
 
-// FUNKTION: Viser den valgte side
-function visSide(sideId) {
+// FUNKTION: Beregner udgifter fordelt på kategorier
+function beregnUdgiftsfordeling() {
 
-    // Finder alle sektioner med klassen "side"
-    let sider = document.querySelectorAll(".side");
+    // Opretter et tomt objekt til kategorierne
+    let kategorier = {};
 
-    // Skjuler alle sider
-    for (let side of sider) {
-        side.style.display = "none";
+    // LOOP: Gennemgår alle transaktioner
+    for (const transaktion of transaktioner) {
+
+        // Medregner kun udgifter
+        if (transaktion.type === "udgift") {
+
+            let kategori = transaktion.kategori;
+
+            // Opretter kategorien, hvis den ikke findes
+            if (!kategorier[kategori]) {
+                kategorier[kategori] = 0;
+            }
+
+            // Lægger beløbet til kategorien
+            kategorier[kategori] += transaktion.beloeb;
+        }
     }
 
-    // Viser den valgte side
-    document.getElementById(sideId).style.display = "block";
+    return kategorier;
 }
 
-// Viser velkomstsiden, når hjemmesiden åbnes
-visSide("velkomst");
+
+// FUNKTION: Viser udgiftsfordelingen som cirkeldiagram
+function renderUdgiftsdiagram() {
+
+    // DOM: Finder diagrammet
+    let diagram = document.getElementById("udgiftsdiagram");
+
+    // Stopper funktionen, hvis diagrammet ikke findes
+    if (!diagram) {
+        return;
+    }
+
+    // Henter udgifter fordelt på kategorier
+    let kategorier = beregnUdgiftsfordeling();
+
+    // Farver til cirkeldiagrammet
+    let farver = [
+        "#879b83",
+        "#243628",
+        "#bca683",
+        "#d8dfd3"
+    ];
+
+    // Hvis brugeren ikke har nogen udgifter
+    if (udgifter === 0) {
+        diagram.style.background = "#d8dfd3";
+        return;
+    }
+
+    let start = 0;
+    let farveIndex = 0;
+    let diagramDele = [];
+
+    // LOOP: Gennemgår alle udgiftskategorier
+    for (let kategori in kategorier) {
+
+        // Beregner kategoriens procentvise andel
+        let procent = (kategorier[kategori] / udgifter) * 100;
+
+        let slut = start + procent;
+
+        // Vælger en farve fra arrayet
+        let farve = farver[farveIndex % farver.length];
+
+        // Tilføjer kategoriens del af cirklen
+        diagramDele.push(
+            `${farve} ${start}% ${slut}%`
+        );
+
+        start = slut;
+        farveIndex++;
+    }
+
+    // DOM: Viser det færdige cirkeldiagram
+    diagram.style.background =
+        `conic-gradient(${diagramDele.join(", ")})`;
+}
+
+// Viser cirkeldiagrammet ved sidens start
+renderUdgiftsdiagram();

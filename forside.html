@@ -1,63 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ØkonomiKompasset</title>
+    <title>Forside | ØkonomiKompasset</title>
 
     <!-- Logo i browserfanen -->
-    <link rel="icon" href="Okonomi-logo.png" type="image/png">
+    <link rel="icon" href="okonomi-logo.png" type="image/png">
 
     <!-- Forbinder HTML med CSS -->
     <link rel="stylesheet" href="Design.css">
-    
+
+    <!-- Forbinder HTML med JavaScript -->
+    <script src="Kode.js" defer></script>
 </head>
 <body>
 
   <!-- 1. NAVIGATIONSBAR -->
 
-    <header class="navbar">
+    <!-- 1. NAVIGATIONSBAR -->
 
-        <!-- Logo -->
+<header class="navbar">
+
+    <a href="Velkomst.html" class="logo-link">
+
         <div id="icon">
-    <img src="okonomi-logo.png"
-         alt="ØkonomiKompasset logo">
-</div>
+            <img src="okonomi-logo.png"
+                 alt="ØkonomiKompasset logo">
+        </div>
 
-        <h1>ØkonomiKompasset</h1>
+        <span>ØkonomiKompasset</span>
 
-        <nav>
+    </a>
 
-            <button onclick="visSide('forside')">
-                Forside
-            </button>
+    <nav>
+        <a href="Forside.html">Forside</a>
+        <a href="Budget.html">Mit budget</a>
+        <a href="Maanedsoversigt.html">Månedsoversigt</a>
+        <a href="Opsparing.html">Opsparing</a>
+        <a href="DelRegningen.html">Del regningen</a>
+    </nav>
 
-            <button onclick="visSide('budget')">
-                Mit budget
-            </button>
-
-            <button onclick="visSide('maanedsoversigt')">
-                Månedsoversigt
-            </button>
-
-            <button onclick="visSide('opsparing')">
-                Opsparing
-            </button>
-
-            <button onclick="visSide('del-regningen')">
-                Del regningen
-            </button>
-
-        </nav>
-
-    </header>
+</header>
 
 
 
-      <main class="dashboard">
+     <main class="dashboard forside">
 
         <div class="main-content">
+            <!-- FORSIDENS OVERSKRIFT -->
+
+<section class="forside-intro">
+    <h1>Dit økonomiske overblik</h1>
+    <p>Få overblik over din økonomi og dine opsparingsmål.</p>
+</section>
 
 
             <!-- 2. HJEMMESIDENS HOVEDINDHOLD -->
@@ -81,163 +78,68 @@
                     </div>
 
                     <!-- Rådighedsbeløb -->
+                     
                     <div class="budget-kort">
                         <h3>Til rådighed</h3>
                         <p><span id="saldo">0</span> kr.</p>
                     </div>
 
+                    <!-- Samlet opsparing -->
+
+<div class="budget-kort">
+    <h3>Samlet opsparing</h3>
+    <p><span id="samletOpsparing">0</span> kr.</p>
+</div>
+
                 </div>
 
             </section>
 
+            <!-- 4. UDGIFTSFORDELING OG OPSPARINGSOVERSIGT -->
 
-            <!-- 4. NEDERSTE DEL AF HJEMMESIDEN -->
+<section class="forside-statistik">
 
-            <div class="bottom-section">
+    <!-- Udgiftsfordeling -->
 
+    <div class="udgiftsfordeling">
 
-                <!-- 4.1 NY POSTERING -->
+        <h2>Hvor går dine penge hen?</h2>
 
-                <section class="beregner">
+        <div id="udgiftsdiagram"></div>
 
-                    <h2>Ny postering</h2>
+        <div id="diagramKategorier"></div>
 
-                    <!-- INDTÆGTER -->
-                    <section class="indtaegter">
-
-                        <h3>Indtægter</h3>
-
-                        <!-- Input og kategori på samme række -->
-                        <div class="input-row">
-
-                            <input
-                                type="number"
-                                id="indtaegt"
-                                placeholder="Indtast indtægt"
-                                min="0.01"
-                                step="0.01"
-                            >
-
-                            <select id="indtaegtKategori">
-                                <option value="SU">SU</option>
-                                <option value="Løn">Løn</option>
-                                <option value="Andet">Andet</option>
-                            </select>
-
-                        </div>
-
-                        <button id="tilfoejIndtaegt" type="button">
-                            Tilføj indtægt
-                        </button>
-
-                    </section>
+    </div>
 
 
-                    <!-- UDGIFTER -->
-                    <section class="udgifter">
+    <!-- Opsparingsoversigt -->
 
-                        <h3>Udgifter</h3>
+    <div class="forside-opsparing">
 
-                        <!-- Input og kategori på samme række -->
-                        <div class="input-row">
+        <h2>Opsparingsmål</h2>
 
-                            <input
-                                type="number"
-                                id="udgift"
-                                placeholder="Indtast udgift"
-                                min="0.01"
-                                step="0.01"
-                            >
+        <div id="opsparingsoversigt">
 
-                            <select id="udgiftKategori">
-                                <option value="Mad">Mad</option>
-                                <option value="Transport">Transport</option>
-                                <option value="Shopping">Shopping</option>
-                                <option value="Husleje">Husleje</option>
-                                <option value="Andet">Andet</option>
-                            </select>
+            <p>Du har endnu ingen opsparingsmål.</p>
 
-                        </div>
+        </div>
 
-                        <button id="tilfoejUdgift" type="button">
-                            Tilføj udgift
-                        </button>
+    </div>
 
-                    </section>
-
-                </section>
+</section>
 
 
-                <!-- 4.2 MINE POSTERINGER -->
+<!-- 5. GENVEJSKNAPPER -->
 
-                <section class="posteringer">
+<section class="forside-genveje">
 
-                    <h2>Mine posteringer</h2>
+    <a href="Budget.html">Planlæg budget</a>
 
-                    <!-- JavaScript indsætter transaktionerne i listen -->
-                    <ul id="transaktionListe"></ul>
+    <a href="Opsparing.html">Opret opsparing</a>
 
-                </section>
+    <a href="DelRegningen.html">Del en regning</a>
 
-
-                <!--  4.3 OPSPARING -->
-
-                <aside class="savings">
-
-                    <h2>Opsparing</h2>
-
-                    <!-- Viser opsparet beløb og opsparingsmål -->
-                    <p id="opsparingStatus">0 kr. sparet op</p>
-
-                    <!-- PROGRESSBAR -->
-                    <div class="progress-container">
-                        <div class="progress-bar"></div>
-                    </div>
-
-                    <!-- Viser procent af opsparingsmålet -->
-                    <p id="progress-text"></p>
-
-                    <!-- Viser eventuelt tid til målet -->
-                    <p id="maaneder-text"></p>
-
-
-                    <!-- OPSPARINGSMÅL -->
-                    <h3>Mit opsparingsmål</h3>
-
-                    <input
-                        type="number"
-                        id="opsparingsmaal"
-                        placeholder="Indtast opsparingsmål"
-                        min="1"
-                    >
-
-                    <button id="gemMaal" type="button">
-                        Gem mål
-                    </button>
-
-
-                    <!-- ADMINISTRER OPSPARING -->
-                    <h3>Administrer opsparing</h3>
-
-                    <input
-                        type="number"
-                        id="opsparingBeloeb"
-                        placeholder="Indtast beløb"
-                        min="0.01"
-                        step="0.01"
-                    >
-
-                    <button id="tilfoejOpsparing" type="button">
-                        Indsæt penge
-                    </button>
-
-                    <button id="haevOpsparing" type="button">
-                        Hæv penge
-                    </button>
-
-                </aside>
-
-            </div> <!-- Lukker bottom-section -->
+</section>
 
         </div> <!-- Lukker main-content -->
 
@@ -252,7 +154,7 @@
             <!-- OM VIRKSOMHEDEN -->
             <div class="footer-info">
 
-                <h3>BudgetBaddie</h3>
+           <h3>ØkonomiKompasset</h3>
                 <p>Din økonomi. Dit overblik. Dine mål.</p>
 
             </div>
@@ -262,7 +164,7 @@
             <div class="footer-kontakt">
 
                 <h3>Kontakt</h3>
-                <p>Email: kontakt@budgetbaddie.dk</p>
+                <p>Email: kontakt@OkonomiKompasset.dk</p>
                 <p>Telefon: 12 34 56 78</p>
 
             </div>
@@ -272,9 +174,9 @@
             <div class="footer-firma">
 
                 <h3>Firmaoplysninger</h3>
-                <p>BudgetBaddie ApS</p>
+                <p>ØkonomiKompasset ApS</p>
                 <p>CVR: 00 00 00 00</p>
-                <p>Adresse: Budgetvej 10, 1000 København K</p>
+                <p>Adresse: Økonomivej 10, 1000 København</p>
 
             </div>
 
@@ -284,8 +186,8 @@
         <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
         <div class="footer-bottom">
 
-            <p>2026 BudgetBaddie. Alle rettigheder forbeholdes.</p>
-            <p>Fiktiv virksomhed – studieprojekt</p>
+            <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
+            <p>Fiktiv virksomhed – Eksamensprojekt</p>
 
         </div>
 

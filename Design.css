@@ -37,14 +37,34 @@ p {
 
 /* Hjemmesidens navn */
 
-.navbar h1 {
+/* Klikbart logo og hjemmesidens navn */
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Hjemmesidens navn */
+
+.logo-link span {
     font-family: 'Playfair Display', serif;
     font-size: 30px;
     font-weight: 400;
-    margin: 0;
     white-space: nowrap;
 }
 
+/* Bevarer baggrundsfarven ved hover */
+
+.logo-link:hover {
+    background-color: transparent;
+}
 /* Logo i venstre side */
 
 #icon {
@@ -67,22 +87,23 @@ p {
     gap: 15px;
 }
 
-/* Navigationsknapper */
+/* Navigationslinks */
 
-.navbar nav button {
+.navbar nav a {
     background-color: transparent;
     color: white;
-    border: none;
+    text-decoration: none;
     padding: 10px;
     font-family: 'Inter', sans-serif;
     font-size: 20px;
     font-weight: 400;
+    border-radius: 12px;
     cursor: pointer;
 }
 
 /* Farve ved hover */
 
-.navbar nav button:hover {
+.navbar nav a:hover {
     background-color: #405544;
 }
 
@@ -99,12 +120,12 @@ p {
 }
 
 
-/* 3. DASHBOARD  */
+/* 3. DASHBOARD */
 
 .dashboard {
-    max-width: none;
     width: 100%;
-    margin: 20px 0;
+    flex: 1;
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
@@ -113,6 +134,21 @@ p {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+
+/* SIDESKIFT */
+
+/* Skjuler alle sider */
+
+.side {
+    display: none;
+}
+
+/* Viser kun velkomstsiden ved opstart */
+
+#velkomst {
+    display: block;
 }
 
 
@@ -136,7 +172,7 @@ p {
 /* Logo på velkomstsiden */
 
 .velkomst-logo {
-    width: 650px;
+    width: 300px;
     height: auto;
     max-width: 90%;
 }
@@ -157,57 +193,67 @@ p {
 
 /* Kom i gang-knappen */
 
-.welcome button {
+/* Kom i gang-knappen */
+
+.kom-i-gang {
+    display: inline-block;
     background-color: #405544;
     color: white;
-    border: none;
+    text-decoration: none;
     border-radius: 12px;
     padding: 15px 50px;
     font-size: 18px;
-    font-family: Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
     cursor: pointer;
 }
 
 /* Farve ved hover */
 
-.welcome button:hover {
+.kom-i-gang:hover {
     background-color: #243728;
 }
 
 
 /* 5. BUDGETOVERSIGT */
 
-/* Placering af de tre budgetkort */
+/* Placering af budgetkortene */
+
 .budget-container {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
 /* Design af budgetkortene */
+
 .budget-kort {
     background-color: white;
-    border-radius: 22px;
+    border-radius: 15px;
     padding: 25px;
     text-align: center;
-    flex: 1;
 }
 
 .budget-kort h3 {
-    font-size: 21px;
-    font-weight: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 15px;
 }
 
 .budget-kort p {
-    font-size: 24px;
+    font-size: 25px;
+    margin: 0;
 }
 
 /* Beløbene på budgetkortene */
+
 #samletIndtaegt,
 #samletUdgift,
-#saldo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #a65e6a;
+#saldo,
+#samletOpsparing {
+    font-size: 25px;
+    font-weight: 600;
+    color: #243728;
 }
 
 
@@ -424,47 +470,57 @@ button:hover {
 /* 11. FOOTER */
 
 /* Hele footeren */
+
 .footer {
-    background-color: #fbd5d5;
-    padding: 40px 50px 20px;
-    margin-top: 40px;
-    border-radius: 25px;
+    background-color: #243728;
+    color: white;
+    padding: 30px 60px 20px;
+    margin-top: auto;
 }
 
-/* Opdeler firmaoplysningerne i tre kolonner */
+/* Fordeler oplysningerne i tre kolonner */
+
 .footer-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 40px;
+    text-align: left;
 }
 
 /* Overskrifter i footeren */
+
 .footer h3 {
+    font-family: 'Playfair Display', serif;
     font-size: 20px;
-    margin-bottom: 15px;
+    font-weight: 500;
+    margin: 0 0 15px;
 }
 
 /* Tekst i footeren */
+
 .footer p {
-    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
     line-height: 1.6;
+    margin: 4px 0;
 }
 
 /* Nederste del med copyright */
+
 .footer-bottom {
-    border-top: 1px solid #dcaeae;
-    margin-top: 30px;
+    border-top: 1px solid #879b83;
+    margin-top: 25px;
     padding-top: 15px;
 
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 20px;
 }
 
 .footer-bottom p {
-    font-size: 13px;
+    font-size: 12px;
 }
-
 
 /* 12. RESPONSIVT DESIGN */
 
@@ -508,4 +564,86 @@ button:hover {
         flex-direction: column;
     }
 }
+}
+
+/* 14. FORSIDE */
+
+.forside {
+    padding: 30px 40px;
+}
+
+.forside-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin: 0 0 10px;
+}
+
+.forside-intro p {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+/* Placering af diagram og opsparingsoversigt */
+
+.forside-statistik {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Design af de to bokse */
+
+.udgiftsfordeling,
+.forside-opsparing {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 300px;
+}
+
+/* Overskrifter i boksene */
+
+.forside-statistik h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-top: 0;
+}
+
+/* Cirkeldiagram */
+
+#udgiftsdiagram {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background-color: #d8dfd3;
+    margin: 20px auto;
+}
+
+/* Placering af genvejsknapper */
+
+.forside-genveje {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Design af genvejsknapper */
+
+.forside-genveje a {
+    background-color: #405544;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+}
+
+/* Farve ved hover */
+
+.forside-genveje a:hover {
+    background-color: #243728;
 }
