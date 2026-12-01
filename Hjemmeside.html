@@ -1,4 +1,3 @@
-h
 <!DOCTYPE html>
 <html lang="da">
 
@@ -6,10 +5,10 @@ h
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BudgetBaddie</title>
+    <title>ØkonomiKompasset</title>
 
     <!-- Logo i browserfanen -->
-    <link rel="icon" href="ØkonomiKompasset-logo.jpeg" type="image/jpeg">
+    <link rel="icon" href="OkonomiKompasset-logo.jpeg" type="image/jpeg">
 
     <!-- Forbinder HTML med CSS -->
     <link rel="stylesheet" href="Design.css">
@@ -21,40 +20,42 @@ h
 <body>
 
     <!-- 1. NAVIGATIONSBAR -->
-<!-- 1. NAVIGATIONSBAR -->
 
-<header class="navbar">
+    <header class="navbar">
 
-    <div id="icon">
-        <img src="ØkonomiKompasset-logo.jpeg"
-             alt="ØkonomiKompasset logo">
-    </div>
+        <!-- Logo -->
+        <div id="icon">
+            <img src="OkonomiKompasset-logo.jpeg"
+                 alt="ØkonomiKompasset logo">
+        </div>
 
-    <h1>ØkonomiKompasset</h1>
+        <h1>ØkonomiKompasset</h1>
 
-    <nav>
-        <button onclick="visSide('forside')">
-            Forside
-        </button>
+        <nav>
 
-        <button onclick="visSide('budget')">
-            Mit budget
-        </button>
+            <button onclick="visSide('forside')">
+                Forside
+            </button>
 
-        <button onclick="visSide('maanedsoversigt')">
-            Månedsoversigt
-        </button>
+            <button onclick="visSide('budget')">
+                Mit budget
+            </button>
 
-        <button onclick="visSide('opsparing')">
-            Opsparing
-        </button>
+            <button onclick="visSide('maanedsoversigt')">
+                Månedsoversigt
+            </button>
 
-        <button onclick="visSide('del-regningen')">
-            Del regningen
-        </button>
-    </nav>
+            <button onclick="visSide('opsparing')">
+                Opsparing
+            </button>
 
-</header>
+            <button onclick="visSide('del-regningen')">
+                Del regningen
+            </button>
+
+        </nav>
+
+    </header>
 
 
     <!-- 2. HJEMMESIDENS HOVEDINDHOLD -->
@@ -63,18 +64,28 @@ h
 
         <div class="main-content">
 
-            <!-- VELKOMSTTEKST -->
-            <section class="welcome">
 
-                <h2>Hej Budget Baddies!</h2>
+            <!-- =========================
+                 SIDE 1: VELKOMSTSIDE
+                 ========================= -->
+
+            <section id="velkomst" class="side welcome">
+
+                <img src="OkonomiKompasset-logo.jpeg"
+                     alt="ØkonomiKompasset logo"
+                     class="velkomst-logo">
+
+                <h1>Velkommen til ØkonomiKompasset</h1>
 
                 <p>
-                    Se hvor dine penge går hen,
-                    og kom tættere på dine mål.
+                    Din økonomi. Dit overblik. Dine mål.
                 </p>
 
-            </section>
+                <button onclick="visSide('forside')">
+                    Kom i gang
+                </button>
 
+            </section>
 
             <!-- 3. BUDGETOVERSIGT -->
 
