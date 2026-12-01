@@ -116,8 +116,9 @@ p {
 /* Logo på velkomstsiden */
 
 .velkomst-logo {
-    width: 250px;
+    width: 650px;
     height: auto;
+    max-width: 90%;
 }
 
 /* Velkomstsidens overskrift */
