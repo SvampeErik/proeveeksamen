@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ØkonomiKompasset</title>
+
+    <!-- Logo i browserfanen -->
+    <link rel="icon" href="Okonomi-logo.png" type="image/png">
+
+    <!-- Forbinder HTML med CSS -->
+    <link rel="stylesheet" href="Design.css">
+    
+</head>
+<body>
+
+  <!-- 1. NAVIGATIONSBAR -->
+
+    <header class="navbar">
+
+        <!-- Logo -->
+        <div id="icon">
+    <img src="okonomi-logo.png"
+         alt="ØkonomiKompasset logo">
+</div>
+
+        <h1>ØkonomiKompasset</h1>
+
+        <nav>
+
+            <button onclick="visSide('forside')">
+                Forside
+            </button>
+
+            <button onclick="visSide('budget')">
+                Mit budget
+            </button>
+
+            <button onclick="visSide('maanedsoversigt')">
+                Månedsoversigt
+            </button>
+
+            <button onclick="visSide('opsparing')">
+                Opsparing
+            </button>
+
+            <button onclick="visSide('del-regningen')">
+                Del regningen
+            </button>
+
+        </nav>
+
+    </header>
+
+
+
+      <main class="dashboard">
+
+        <div class="main-content">
+
+
+            <!-- 2. HJEMMESIDENS HOVEDINDHOLD -->
+
+            <!-- 3. BUDGETOVERSIGT -->
+
+            <section class="budgetoversigt">
+
+                <div class="budget-container">
+
+                    <!-- Samlede indtægter -->
+                    <div class="budget-kort">
+                        <h3>Indtægter</h3>
+                        <p><span id="samletIndtaegt">0</span> kr.</p>
+                    </div>
+
+                    <!-- Samlede udgifter -->
+                    <div class="budget-kort">
+                        <h3>Udgifter</h3>
+                        <p><span id="samletUdgift">0</span> kr.</p>
+                    </div>
+
+                    <!-- Rådighedsbeløb -->
+                    <div class="budget-kort">
+                        <h3>Til rådighed</h3>
+                        <p><span id="saldo">0</span> kr.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 4. NEDERSTE DEL AF HJEMMESIDEN -->
+
+            <div class="bottom-section">
+
+
+                <!-- 4.1 NY POSTERING -->
+
+                <section class="beregner">
+
+                    <h2>Ny postering</h2>
+
+                    <!-- INDTÆGTER -->
+                    <section class="indtaegter">
+
+                        <h3>Indtægter</h3>
+
+                        <!-- Input og kategori på samme række -->
+                        <div class="input-row">
+
+                            <input
+                                type="number"
+                                id="indtaegt"
+                                placeholder="Indtast indtægt"
+                                min="0.01"
+                                step="0.01"
+                            >
+
+                            <select id="indtaegtKategori">
+                                <option value="SU">SU</option>
+                                <option value="Løn">Løn</option>
+                                <option value="Andet">Andet</option>
+                            </select>
+
+                        </div>
+
+                        <button id="tilfoejIndtaegt" type="button">
+                            Tilføj indtægt
+                        </button>
+
+                    </section>
+
+
+                    <!-- UDGIFTER -->
+                    <section class="udgifter">
+
+                        <h3>Udgifter</h3>
+
+                        <!-- Input og kategori på samme række -->
+                        <div class="input-row">
+
+                            <input
+                                type="number"
+                                id="udgift"
+                                placeholder="Indtast udgift"
+                                min="0.01"
+                                step="0.01"
+                            >
+
+                            <select id="udgiftKategori">
+                                <option value="Mad">Mad</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Husleje">Husleje</option>
+                                <option value="Andet">Andet</option>
+                            </select>
+
+                        </div>
+
+                        <button id="tilfoejUdgift" type="button">
+                            Tilføj udgift
+                        </button>
+
+                    </section>
+
+                </section>
+
+
+                <!-- 4.2 MINE POSTERINGER -->
+
+                <section class="posteringer">
+
+                    <h2>Mine posteringer</h2>
+
+                    <!-- JavaScript indsætter transaktionerne i listen -->
+                    <ul id="transaktionListe"></ul>
+
+                </section>
+
+
+                <!--  4.3 OPSPARING -->
+
+                <aside class="savings">
+
+                    <h2>Opsparing</h2>
+
+                    <!-- Viser opsparet beløb og opsparingsmål -->
+                    <p id="opsparingStatus">0 kr. sparet op</p>
+
+                    <!-- PROGRESSBAR -->
+                    <div class="progress-container">
+                        <div class="progress-bar"></div>
+                    </div>
+
+                    <!-- Viser procent af opsparingsmålet -->
+                    <p id="progress-text"></p>
+
+                    <!-- Viser eventuelt tid til målet -->
+                    <p id="maaneder-text"></p>
+
+
+                    <!-- OPSPARINGSMÅL -->
+                    <h3>Mit opsparingsmål</h3>
+
+                    <input
+                        type="number"
+                        id="opsparingsmaal"
+                        placeholder="Indtast opsparingsmål"
+                        min="1"
+                    >
+
+                    <button id="gemMaal" type="button">
+                        Gem mål
+                    </button>
+
+
+                    <!-- ADMINISTRER OPSPARING -->
+                    <h3>Administrer opsparing</h3>
+
+                    <input
+                        type="number"
+                        id="opsparingBeloeb"
+                        placeholder="Indtast beløb"
+                        min="0.01"
+                        step="0.01"
+                    >
+
+                    <button id="tilfoejOpsparing" type="button">
+                        Indsæt penge
+                    </button>
+
+                    <button id="haevOpsparing" type="button">
+                        Hæv penge
+                    </button>
+
+                </aside>
+
+            </div> <!-- Lukker bottom-section -->
+
+        </div> <!-- Lukker main-content -->
+
+    </main>
+
+     <!-- 5. FOOTER: FIRMAOPLYSNINGER -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- OM VIRKSOMHEDEN -->
+            <div class="footer-info">
+
+                <h3>BudgetBaddie</h3>
+                <p>Din økonomi. Dit overblik. Dine mål.</p>
+
+            </div>
+
+
+            <!-- KONTAKT -->
+            <div class="footer-kontakt">
+
+                <h3>Kontakt</h3>
+                <p>Email: kontakt@budgetbaddie.dk</p>
+                <p>Telefon: 12 34 56 78</p>
+
+            </div>
+
+
+            <!-- FIRMAOPLYSNINGER -->
+            <div class="footer-firma">
+
+                <h3>Firmaoplysninger</h3>
+                <p>BudgetBaddie ApS</p>
+                <p>CVR: 00 00 00 00</p>
+                <p>Adresse: Budgetvej 10, 1000 København K</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
+        <div class="footer-bottom">
+
+            <p>2026 BudgetBaddie. Alle rettigheder forbeholdes.</p>
+            <p>Fiktiv virksomhed – studieprojekt</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
