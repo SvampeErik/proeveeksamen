@@ -2,6 +2,9 @@
 
 // ARRAY TIL TRANSAKTIONER
 // Henter brugerens gemte indtægter og udgifter fra browseren
+
+//oversigt kode //
+
 let transaktioner = JSON.parse(localStorage.getItem("transaktioner")) || [];
 
 // VARIABLE TIL BUDGETTET
@@ -384,17 +387,22 @@ function beregnUdgiftsfordeling() {
     return kategorier;
 }
 
+// 9. Cirkeldiagram
 
 // FUNKTION: Viser udgiftsfordelingen som cirkeldiagram
 function renderUdgiftsdiagram() {
 
-    // DOM: Finder diagrammet
+    // DOM: Finder HTML-elementerne
     let diagram = document.getElementById("udgiftsdiagram");
+    let kategoriListe = document.getElementById("diagramKategorier");
 
-    // Stopper funktionen, hvis diagrammet ikke findes
-    if (!diagram) {
+    // Stopper funktionen, hvis elementerne ikke findes
+    if (!diagram || !kategoriListe) {
         return;
     }
+
+    // Tømmer den gamle kategorioversigt
+    kategoriListe.innerHTML = "";
 
     // Henter udgifter fordelt på kategorier
     let kategorier = beregnUdgiftsfordeling();
@@ -410,6 +418,7 @@ function renderUdgiftsdiagram() {
     // Hvis brugeren ikke har nogen udgifter
     if (udgifter === 0) {
         diagram.style.background = "#d8dfd3";
+        kategoriListe.textContent = "Ingen udgifter registreret endnu.";
         return;
     }
 
@@ -432,6 +441,35 @@ function renderUdgiftsdiagram() {
         diagramDele.push(
             `${farve} ${start}% ${slut}%`
         );
+
+        // DOM: Opretter en række til kategorien
+        let raekke = document.createElement("div");
+        raekke.className = "diagram-raekke";
+
+        // Opretter kategoriens farvemarkering
+        let farveFelt = document.createElement("span");
+        farveFelt.className = "kategori-farve";
+        farveFelt.style.backgroundColor = farve;
+
+        // Opretter kategoriens navn
+        let navn = document.createElement("span");
+        navn.textContent = kategori;
+
+        // Opretter beløb og procent
+        let beloeb = document.createElement("span");
+        beloeb.className = "kategori-beloeb";
+
+        beloeb.textContent =
+            kategorier[kategori].toLocaleString("da-DK") +
+            " kr. (" + Math.round(procent) + "%)";
+
+        // Tilføjer elementerne til rækken
+        raekke.appendChild(farveFelt);
+        raekke.appendChild(navn);
+        raekke.appendChild(beloeb);
+
+        // Tilføjer rækken til kategorioversigten
+        kategoriListe.appendChild(raekke);
 
         start = slut;
         farveIndex++;

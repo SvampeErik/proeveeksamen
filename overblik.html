@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Overblik | ØkonomiKompasset</title>
+
+    <!-- Logo i browserfanen -->
+    <link rel="icon" href="okonomi-logo.png" type="image/png">
+
+    <!-- Forbinder HTML med CSS -->
+    <link rel="stylesheet" href="Design.css">
+
+    <!-- Forbinder HTML med JavaScript -->
+    <script src="Kode.js" defer></script>
+</head>
+
+<body>
+
+    <!-- 1. NAVIGATIONSBAR -->
+
+    <header class="navbar">
+
+        <!-- Klikbart logo og hjemmesidens navn -->
+
+        <a href="./forside.html" class="logo-link">
+
+            <div id="icon">
+                <img src="okonomi-logo.png"
+                     alt="ØkonomiKompasset logo">
+            </div>
+
+            <span>ØkonomiKompasset</span>
+
+        </a>
+
+        <!-- Navigation til undersiderne -->
+
+    <nav>
+    <a href="overblik.html">Overblik</a>
+    <a href="mitbudget.html">Mit budget</a>
+    <a href="månedsoversigt.html">Månedsoversigt</a>
+    <a href="opsparing.html">Opsparing</a>
+    <a href="delregning.html">Del regningen</a>
+</nav>
+
+    </header>
+
+
+
+    <!-- 2. OVERBLIKSSIDENS HOVEDINDHOLD -->
+
+    <main class="dashboard overblik">
+
+        <div class="main-content">
+
+            <!-- Overblikssidens overskrift -->
+
+            <section class="overblik-intro">
+
+                <h1>Dit økonomiske overblik</h1>
+
+                <p>
+                    Få overblik over din økonomi og dine opsparingsmål.
+                </p>
+
+            </section>
+
+
+            <!-- 3. BUDGETOVERSIGT -->
+
+            <section class="budgetoversigt">
+
+                <div class="budget-container">
+
+                    <!-- Samlede indtægter -->
+
+                    <div class="budget-kort">
+
+                        <h3>Indtægter</h3>
+
+                        <p>
+                            <span id="samletIndtaegt">0</span> kr.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Samlede udgifter -->
+
+                    <div class="budget-kort">
+
+                        <h3>Udgifter</h3>
+
+                        <p>
+                            <span id="samletUdgift">0</span> kr.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Rådighedsbeløb -->
+
+                    <div class="budget-kort">
+
+                        <h3>Til rådighed</h3>
+
+                        <p>
+                            <span id="saldo">0</span> kr.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Samlet opsparing -->
+
+                    <div class="budget-kort">
+
+                        <h3>Samlet opsparing</h3>
+
+                        <p>
+                            <span id="samletOpsparing">0</span> kr.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 4. UDGIFTSFORDELING OG OPSPARINGSOVERSIGT -->
+
+            <section class="overblik-statistik">
+
+                <!-- Udgiftsfordeling -->
+
+                <div class="udgiftsfordeling">
+
+                    <h2>Hvor går dine penge hen?</h2>
+
+                    <!-- Cirkeldiagram -->
+
+                    <div id="udgiftsdiagram"></div>
+
+                    <!-- Kategorier under cirkeldiagrammet -->
+
+                    <div id="diagramKategorier"></div>
+
+                </div>
+
+
+                <!-- Opsparingsoversigt -->
+
+                <div class="overblik-opsparing">
+
+                    <h2>Opsparingsmål</h2>
+
+                    <div id="opsparingsoversigt">
+
+                        <p>Du har endnu ingen opsparingsmål.</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 5. GENVEJSKNAPPER -->
+
+            <section class="overblik-genveje">
+
+                <a href="./mitbudget.html">
+                    Planlæg budget
+                </a>
+
+                <a href="./opsparing.html">
+                    Opret opsparing
+                </a>
+
+                <a href="./delregning.html">
+                    Del en regning
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- 6. FOOTER: FIRMAOPLYSNINGER -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- OM VIRKSOMHEDEN -->
+
+            <div class="footer-info">
+
+                <h3>ØkonomiKompasset</h3>
+
+                <p>Din økonomi. Dit overblik. Dine mål.</p>
+
+            </div>
+
+
+            <!-- KONTAKT -->
+
+            <div class="footer-kontakt">
+
+                <h3>Kontakt</h3>
+
+                <p>Email: kontakt@OkonomiKompasset.dk</p>
+
+                <p>Telefon: 12 34 56 78</p>
+
+            </div>
+
+
+            <!-- FIRMAOPLYSNINGER -->
+
+            <div class="footer-firma">
+
+                <h3>Firmaoplysninger</h3>
+
+                <p>ØkonomiKompasset ApS</p>
+
+                <p>CVR: 00 00 00 00</p>
+
+                <p>Adresse: Økonomivej 10, 1000 København</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
+
+        <div class="footer-bottom">
+
+            <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
+
+            <p>Fiktiv virksomhed – Eksamensprojekt</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

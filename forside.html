@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="da">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,166 +13,117 @@
 
     <!-- Forbinder HTML med CSS -->
     <link rel="stylesheet" href="Design.css">
-
-    <!-- Forbinder HTML med JavaScript -->
-    <script src="Kode.js" defer></script>
 </head>
-<body>
 
-  <!-- 1. NAVIGATIONSBAR -->
+<body>
 
     <!-- 1. NAVIGATIONSBAR -->
 
-<header class="navbar">
+    <header class="navbar">
 
-    <a href="Velkomst.html" class="logo-link">
+        <!-- Klikbart logo og hjemmesidens navn -->
 
-        <div id="icon">
-            <img src="okonomi-logo.png"
-                 alt="ØkonomiKompasset logo">
-        </div>
+        <a href="./forside.html" class="logo-link">
 
-        <span>ØkonomiKompasset</span>
+            <div id="icon">
+                <img src="okonomi-logo.png"
+                     alt="ØkonomiKompasset logo">
+            </div>
 
-    </a>
+            <span>ØkonomiKompasset</span>
+
+        </a>
+
+        <!-- Navigation til undersiderne -->
 
     <nav>
-        <a href="Forside.html">Forside</a>
-        <a href="Budget.html">Mit budget</a>
-        <a href="Maanedsoversigt.html">Månedsoversigt</a>
-        <a href="Opsparing.html">Opsparing</a>
-        <a href="DelRegningen.html">Del regningen</a>
-    </nav>
+    <a href="overblik.html">Overblik</a>
+    <a href="mitbudget.html">Mit budget</a>
+    <a href="månedsoversigt.html">Månedsoversigt</a>
+    <a href="opsparing.html">Opsparing</a>
+    <a href="delregning.html">Del regningen</a>
+</nav>
 
-</header>
-
-
-
-     <main class="dashboard forside">
-
-        <div class="main-content">
-            <!-- FORSIDENS OVERSKRIFT -->
-
-<section class="forside-intro">
-    <h1>Dit økonomiske overblik</h1>
-    <p>Få overblik over din økonomi og dine opsparingsmål.</p>
-</section>
+    </header>
 
 
-            <!-- 2. HJEMMESIDENS HOVEDINDHOLD -->
+    <!-- 2. FORSIDENS HOVEDINDHOLD -->
 
-            <!-- 3. BUDGETOVERSIGT -->
+    <main class="welcome">
 
-            <section class="budgetoversigt">
+        <div class="velkomst-indhold">
 
-                <div class="budget-container">
+            <!-- Logo -->
 
-                    <!-- Samlede indtægter -->
-                    <div class="budget-kort">
-                        <h3>Indtægter</h3>
-                        <p><span id="samletIndtaegt">0</span> kr.</p>
-                    </div>
+            <img src="velkomst-logo.png"
+                 class="velkomst-logo"
+                 alt="ØkonomiKompasset logo">
 
-                    <!-- Samlede udgifter -->
-                    <div class="budget-kort">
-                        <h3>Udgifter</h3>
-                        <p><span id="samletUdgift">0</span> kr.</p>
-                    </div>
+            <!-- Overskrift -->
 
-                    <!-- Rådighedsbeløb -->
-                     
-                    <div class="budget-kort">
-                        <h3>Til rådighed</h3>
-                        <p><span id="saldo">0</span> kr.</p>
-                    </div>
+            <h1>Find retning i din økonomi.</h1>
 
-                    <!-- Samlet opsparing -->
+            <!-- Introduktion -->
 
-<div class="budget-kort">
-    <h3>Samlet opsparing</h3>
-    <p><span id="samletOpsparing">0</span> kr.</p>
-</div>
+            <p>
+                Skab overblik, planlæg din fremtid
+                og tag kontrol over dine penge.
+            </p>
 
-                </div>
+            <!-- Klikbar knap, der fører til Overblik -->
 
-            </section>
-
-            <!-- 4. UDGIFTSFORDELING OG OPSPARINGSOVERSIGT -->
-
-<section class="forside-statistik">
-
-    <!-- Udgiftsfordeling -->
-
-    <div class="udgiftsfordeling">
-
-        <h2>Hvor går dine penge hen?</h2>
-
-        <div id="udgiftsdiagram"></div>
-
-        <div id="diagramKategorier"></div>
-
-    </div>
-
-
-    <!-- Opsparingsoversigt -->
-
-    <div class="forside-opsparing">
-
-        <h2>Opsparingsmål</h2>
-
-        <div id="opsparingsoversigt">
-
-            <p>Du har endnu ingen opsparingsmål.</p>
+            <a href="./overblik.html" class="kom-i-gang">
+                Kom i gang med dit budget
+            </a>
 
         </div>
-
-    </div>
-
-</section>
-
-
-<!-- 5. GENVEJSKNAPPER -->
-
-<section class="forside-genveje">
-
-    <a href="Budget.html">Planlæg budget</a>
-
-    <a href="Opsparing.html">Opret opsparing</a>
-
-    <a href="DelRegningen.html">Del en regning</a>
-
-</section>
-
-        </div> <!-- Lukker main-content -->
 
     </main>
 
-     <!-- 5. FOOTER: FIRMAOPLYSNINGER -->
+
+    <!-- 3. FOOTER: FIRMAOPLYSNINGER -->
 
     <footer class="footer">
 
         <div class="footer-container">
 
             <!-- OM VIRKSOMHEDEN -->
+
             <div class="footer-info">
 
-           <h3>ØkonomiKompasset</h3>
+                <h3>ØkonomiKompasset</h3>
                 <p>Din økonomi. Dit overblik. Dine mål.</p>
 
             </div>
 
 
             <!-- KONTAKT -->
+
             <div class="footer-kontakt">
 
                 <h3>Kontakt</h3>
-                <p>Email: kontakt@OkonomiKompasset.dk</p>
-                <p>Telefon: 12 34 56 78</p>
+
+                <p>
+                    Email:
+                    <a href="mailto:kontakt@OkonomiKompasset.dk"
+                       style="color: inherit; text-decoration: none;">
+                        kontakt@OkonomiKompasset.dk
+                    </a>
+                </p>
+
+                <p>
+                    Telefon:
+                    <a href="tel:+4512345678"
+                       style="color: inherit; text-decoration: none;">
+                        12 34 56 78
+                    </a>
+                </p>
 
             </div>
 
 
             <!-- FIRMAOPLYSNINGER -->
+
             <div class="footer-firma">
 
                 <h3>Firmaoplysninger</h3>
@@ -184,6 +137,7 @@
 
 
         <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
+
         <div class="footer-bottom">
 
             <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
