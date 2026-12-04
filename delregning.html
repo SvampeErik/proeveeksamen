@@ -1,84 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
-     <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ØkonomiKompasset</title>
+    <title>Del regningen | ØkonomiKompasset</title>
 
     <!-- Logo i browserfanen -->
     <link rel="icon" href="Okonomi-logo.png" type="image/png">
 
-    <!-- Forbinder HTML med CSS -->
+    <!-- Forbinder HTML med CSS og JavaScript -->
     <link rel="stylesheet" href="Design.css">
-    
+    <script src="Kode.js" defer></script>
 </head>
+
 <body>
-      <!-- 1. NAVIGATIONSBAR -->
 
-   <header class="navbar">
+    <!-- 1. NAVIGATIONSBAR -->
 
-    <a href="forside.html" class="logo-link">
-        <div id="icon">
-            <img src="Okonomi-logo.png" alt="ØkonomiKompasset logo">
+    <header class="navbar">
+
+        <a href="forside.html" class="logo-link">
+            <div id="icon">
+                <img src="Okonomi-logo.png" alt="ØkonomiKompasset logo">
+            </div>
+            <span>ØkonomiKompasset</span>
+        </a>
+
+        <nav>
+            <a href="overblik.html">Overblik</a>
+            <a href="mitbudget.html">Mit budget</a>
+            <a href="maanedsoversigt.html">Månedsoversigt</a>
+            <a href="opsparing.html">Opsparing</a>
+            <a href="delregning.html">Del regningen</a>
+        </nav>
+
+    </header>
+
+
+    <!-- 2. SIDENS HOVEDINDHOLD -->
+
+    <main class="dashboard delregning">
+
+        <div class="delregning-container">
+
+            <!-- 2.1 Opret en ny regning -->
+
+            <section class="ny-regning">
+
+                <h2>Ny regning</h2>
+
+                <!-- Regningens navn og beløb -->
+
+                <div class="regning-felt">
+                    <label for="regningNavn">Regningens navn</label>
+                    <input type="text"
+                           id="regningNavn"
+                           placeholder="F.eks. Restaurantbesøg">
+                </div>
+
+                <div class="regning-felt">
+                    <label for="regningBeloeb">Regningens beløb</label>
+                    <input type="number"
+                           id="regningBeloeb"
+                           placeholder="Indtast beløb i kr."
+                           min="0.01"
+                           step="0.01">
+                </div>
+
+                <!-- Valg af deltagere -->
+
+                <h3>Hvem deltog?</h3>
+
+                <div class="deltager-container">
+
+                    <!-- Deltagerlisten opdateres i JavaScript -->
+
+                    <div id="deltagerListe">
+                        <label class="deltager">
+                            <input type="checkbox" value="Mig" checked>
+                            Mig
+                        </label>
+                    </div>
+
+                    <!-- Tilføj nye kontakter -->
+
+                    <div class="tilfoej-kontakt">
+
+                        <label for="kontaktNavn">Tilføj en kontakt</label>
+
+                        <input type="text"
+                               id="kontaktNavn"
+                               placeholder="Navn">
+
+                        <button type="button" id="tilfoejKontakt">
+                            Tilføj kontakt
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Valg af hvem der betalte -->
+
+                <div class="regning-felt">
+
+                    <label for="regningBetaler">Hvem betalte?</label>
+
+                    <select id="regningBetaler">
+                        <option value="Mig">Mig</option>
+                    </select>
+
+                </div>
+
+                <!-- Gemmer den nye regning -->
+
+                <button type="button" id="gemRegning">
+                    Gem regning
+                </button>
+
+            </section>
+
+
+            <!-- 2.2 Fordeling af regningen -->
+
+            <section class="regning-fordeling">
+
+                <h2>Fordeling af regningen</h2>
+
+                <!-- Fordelingen beregnes og vises i JavaScript -->
+
+                <div id="fordelingsListe">
+                    <p>Indtast et beløb og vælg deltagere.</p>
+                </div>
+
+                <!-- Viser brugerens gæld eller tilgodehavende -->
+
+                <div class="regning-resultat">
+
+                    <p id="regningStatus">Samlet tilgodehavende</p>
+
+                    <h3><span id="regningTotal">0</span> kr.</h3>
+
+                </div>
+
+            </section>
+
         </div>
-        <span>ØkonomiKompasset</span>
-    </a>
 
-    <nav>
-        <a href="overblik.html">Overblik</a>
-        <a href="mitbudget.html">Mit budget</a>
-        <a href="månedsoversigt.html">Månedsoversigt</a>
-        <a href="opsparing.html">Opsparing</a>
-        <a href="delregning.html">Del regningen</a>
-    </nav>
 
-</header>
+        <!-- 3. GEMTE REGNINGER -->
 
-     <!-- 5. FOOTER: FIRMAOPLYSNINGER -->
+        <section class="gemte-regninger">
+
+            <h2>Mine regninger</h2>
+
+            <!-- Gemte regninger indsættes gennem JavaScript -->
+
+            <div id="regningsliste">
+                <p>Du har endnu ingen gemte regninger.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 4. FOOTER -->
 
     <footer class="footer">
 
         <div class="footer-container">
 
-            <!-- OM VIRKSOMHEDEN -->
+            <!-- Om virksomheden -->
+
             <div class="footer-info">
-
-                <h3>BudgetBaddie</h3>
+                <h3>ØkonomiKompasset</h3>
                 <p>Din økonomi. Dit overblik. Dine mål.</p>
-
             </div>
 
+            <!-- Kontaktoplysninger -->
 
-            <!-- KONTAKT -->
             <div class="footer-kontakt">
-
                 <h3>Kontakt</h3>
-                <p>Email: kontakt@budgetbaddie.dk</p>
+                <p>Email: kontakt@OkonomiKompasset.dk</p>
                 <p>Telefon: 12 34 56 78</p>
-
             </div>
 
+            <!-- Firmaoplysninger -->
 
-            <!-- FIRMAOPLYSNINGER -->
             <div class="footer-firma">
-
                 <h3>Firmaoplysninger</h3>
-                <p>BudgetBaddie ApS</p>
+                <p>ØkonomiKompasset ApS</p>
                 <p>CVR: 00 00 00 00</p>
-                <p>Adresse: Budgetvej 10, 1000 København K</p>
-
+                <p>Adresse: Økonomivej 10, 1000 København</p>
             </div>
 
         </div>
 
+        <!-- Copyright -->
 
-        <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
         <div class="footer-bottom">
-
-            <p>2026 BudgetBaddie. Alle rettigheder forbeholdes.</p>
-            <p>Fiktiv virksomhed – studieprojekt</p>
-
+            <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
+            <p>Fiktiv virksomhed – Eksamensprojekt</p>
         </div>
 
     </footer>

@@ -14,99 +14,155 @@
     
 </head>
 <body>
-      <!-- 1. NAVIGATIONSBAR -->
-
-<nav>
-    <a href="overblik.html">Overblik</a>
-    <a href="mitbudget.html">Mit budget</a>
-    <a href="månedsoversigt.html">Månedsoversigt</a>
-    <a href="opsparing.html">Opsparing</a>
-    <a href="delregning.html">Del regningen</a>
-</nav>
-
-    <header class="navbar">
     
+  <!-- 1. NAVIGATIONSBAR -->
 
-        <!-- Logo -->
+<header class="navbar">
+
+    <a href="forside.html" class="logo-link">
+
         <div id="icon">
-    <img src="okonomi-logo.png"
-         alt="ØkonomiKompasset logo">
-</div>
+            <img src="okonomi-logo.png"
+                 alt="ØkonomiKompasset logo">
+        </div>
 
-        <h1>ØkonomiKompasset</h1>
+        <span>ØkonomiKompasset</span>
 
-        <nav>
+    </a>
 
-            <button onclick="visSide('forside')">
-                Forside
-            </button>
+    <nav>
+        <a href="overblik.html">Overblik</a>
+        <a href="mitbudget.html">Mit budget</a>
+        <a href="maanedsoversigt.html">Månedsoversigt</a>
+        <a href="opsparing.html">Opsparing</a>
+        <a href="delregning.html">Del regningen</a>
+    </nav>
 
-            <button onclick="visSide('budget')">
-                Mit budget
-            </button>
+</header>
 
-            <button onclick="visSide('maanedsoversigt')">
-                Månedsoversigt
-            </button>
+ <!-- 3. BUDGETOVERSIGT -->
+  <main class="dashboard overblik">
 
-            <button onclick="visSide('opsparing')">
-                Opsparing
-            </button>
+        <div class="main-content">
 
-            <button onclick="visSide('del-regningen')">
-                Del regningen
-            </button>
+            <section class="budgetoversigt">
 
-        </nav>
+                <div class="budget-container">
 
-    </header>
+                    <!-- Samlede indtægter -->
 
-        <!-- 4.1 NY POSTERING -->
-
-                <section class="beregner">
-
-                    <h2>Ny postering</h2>
-
-                    <!-- INDTÆGTER -->
-                    <section class="indtaegter">
+                    <div class="budget-kort">
 
                         <h3>Indtægter</h3>
 
-                        <!-- Input og kategori på samme række -->
-                        <div class="input-row">
+                        <p>
+                            <span id="samletIndtaegt">0</span> kr.
+                        </p>
 
-                            <input
+                    </div>
+
+
+                    <!-- Samlede udgifter -->
+
+                    <div class="budget-kort">
+
+                        <h3>Udgifter</h3>
+
+                        <p>
+                            <span id="samletUdgift">0</span> kr.
+                        </p>
+
+                    </div>
+
+
+     <!-- RÅDIGHEDSBELØB -->
+
+<section class="raadighedsoversigt">
+
+    <div class="raadighed-container">
+
+        <!-- Planlagt beløb -->
+
+        <div class="budget-kort">
+
+            <h3>Planlagt rårdighed</h3>
+
+            <input
+                type="number"
+                id="planlagtBeloeb"
+                placeholder="Indtast beløb"
+            >
+
+        </div>
+
+
+        <!-- Faktisk beløb -->
+
+        <div class="budget-kort">
+
+            <h3>Faktisk rårdighed</h3>
+
+            <input
+                type="number"
+                id="faktiskBeloeb"
+                placeholder="Indtast beløb"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+                
+        <!-- 4.1 NY POSTERING -->
+
+        <section class="beregner">
+
+                <h4>Ny postering</h2>
+
+                    <!-- INDTÆGTER -->
+            <section class="indtaegter">
+
+                    <h5>Indtægter</h3>
+
+            <!-- Input og kategori på samme række -->
+                    <div class="input-row">
+
+                         <input
                                 type="number"
                                 id="indtaegt"
                                 placeholder="Indtast indtægt"
                                 min="0.01"
-                                step="0.01"
-                            >
+                                step="0.01">
 
-                            <select id="indtaegtKategori">
+                         <select id="indtaegtKategori">
                                 <option value="SU">SU</option>
                                 <option value="Løn">Løn</option>
                                 <option value="Andet">Andet</option>
-                            </select>
+                        </select>
 
-                        </div>
+                     </div>
 
-                        <button id="tilfoejIndtaegt" type="button">
+                    <button id="tilfoejIndtaegt" type="button">
                             Tilføj indtægt
-                        </button>
+                    </button>
 
-                    </section>
+                </section>
 
                      <!-- 4.2 MINE POSTERINGER -->
 
                 <section class="posteringer">
 
-                    <h2>Mine posteringer</h2>
+                    <h4>Mine posteringer</h2>
 
                     <!-- JavaScript indsætter transaktionerne i listen -->
                     <ul id="transaktionListe"></ul>
 
                 </section>
+ </div>
+
+</main>
+
 
 
      <!-- 5. FOOTER: FIRMAOPLYSNINGER -->
@@ -116,31 +172,48 @@
         <div class="footer-container">
 
             <!-- OM VIRKSOMHEDEN -->
+
             <div class="footer-info">
 
-                <h3>BudgetBaddie</h3>
+                <h3>ØkonomiKompasset</h3>
                 <p>Din økonomi. Dit overblik. Dine mål.</p>
 
             </div>
 
 
             <!-- KONTAKT -->
+
             <div class="footer-kontakt">
 
                 <h3>Kontakt</h3>
-                <p>Email: kontakt@budgetbaddie.dk</p>
-                <p>Telefon: 12 34 56 78</p>
+
+                <p>
+                    Email:
+                    <a href="mailto:kontakt@OkonomiKompasset.dk"
+                       style="color: inherit; text-decoration: none;">
+                        kontakt@OkonomiKompasset.dk
+                    </a>
+                </p>
+
+                <p>
+                    Telefon:
+                    <a href="tel:+4512345678"
+                       style="color: inherit; text-decoration: none;">
+                        12 34 56 78
+                    </a>
+                </p>
 
             </div>
 
 
             <!-- FIRMAOPLYSNINGER -->
+
             <div class="footer-firma">
 
                 <h3>Firmaoplysninger</h3>
-                <p>BudgetBaddie ApS</p>
+                <p>ØkonomiKompasset ApS</p>
                 <p>CVR: 00 00 00 00</p>
-                <p>Adresse: Budgetvej 10, 1000 København K</p>
+                <p>Adresse: Økonomivej 10, 1000 København</p>
 
             </div>
 
@@ -148,14 +221,16 @@
 
 
         <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
+
         <div class="footer-bottom">
 
-            <p>2026 BudgetBaddie. Alle rettigheder forbeholdes.</p>
-            <p>Fiktiv virksomhed – studieprojekt</p>
+            <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
+            <p>Fiktiv virksomhed – Eksamensprojekt</p>
 
         </div>
 
     </footer>
+
 
 </body>
 </html>

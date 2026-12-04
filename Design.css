@@ -1,6 +1,4 @@
-
 /* 1. HELE HJEMMESIDEN */
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
 
@@ -25,9 +23,7 @@ p {
     font-size: 17px;
 }
 
-
 /* 2. NAVIGATIONSBAR */
-
 .navbar {
     display: flex;
     align-items: center;
@@ -39,7 +35,6 @@ p {
 }
 
 /* Klikbart logo og hjemmesidens navn */
-
 .logo-link {
     display: flex;
     align-items: center;
@@ -52,8 +47,6 @@ p {
     text-decoration: none;
 }
 
-/* Hjemmesidens navn */
-
 .logo-link span {
     font-family: 'Playfair Display', serif;
     font-size: 30px;
@@ -61,13 +54,9 @@ p {
     white-space: nowrap;
 }
 
-/* Bevarer baggrundsfarven ved hover */
-
 .logo-link:hover {
     background-color: transparent;
 }
-
-/* Logo i venstre side */
 
 #icon {
     margin: 0;
@@ -81,7 +70,6 @@ p {
 }
 
 /* Placering af navigation */
-
 .navbar nav {
     display: flex;
     justify-content: space-evenly;
@@ -91,7 +79,6 @@ p {
 }
 
 /* Navigationslinks */
-
 .navbar nav a {
     background-color: transparent;
     color: white;
@@ -104,15 +91,11 @@ p {
     cursor: pointer;
 }
 
-/* Farve ved hover */
-
 .navbar nav a:hover {
     background-color: #405544;
 }
 
-
 /* 3. DASHBOARD */
-
 .dashboard {
     width: 100%;
     flex: 1;
@@ -127,11 +110,7 @@ p {
     gap: 20px;
 }
 
-
 /* 4. FORSIDE */
-
-/* Placering af forsidens indhold */
-
 .welcome {
     background-color: #f3f0e9;
     text-align: center;
@@ -143,23 +122,18 @@ p {
     align-items: center;
 }
 
-/* Indholdet på forsiden */
-
 .velkomst-indhold {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* Logo på forsiden */
-
+/* Logo pÃ¥ forsiden */
 .velkomst-logo {
     width: 300px;
     height: auto;
     max-width: 90%;
 }
-
-/* Forsidens overskrift */
 
 .welcome h1 {
     font-family: 'Playfair Display', serif;
@@ -168,15 +142,12 @@ p {
     margin: 20px 0;
 }
 
-/* Tekst under overskriften */
-
 .welcome p {
     font-size: 20px;
     margin-bottom: 30px;
 }
 
 /* Kom i gang-knappen */
-
 .kom-i-gang {
     display: inline-block;
     background-color: #405544;
@@ -189,24 +160,17 @@ p {
     cursor: pointer;
 }
 
-/* Farve ved hover */
-
 .kom-i-gang:hover {
     background-color: #243728;
 }
 
-
 /* 5. BUDGETOVERSIGT */
-
 /* Placering af budgetkortene */
-
 .budget-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
-
-/* Design af budgetkortene */
 
 .budget-kort {
     background-color: white;
@@ -227,8 +191,7 @@ p {
     margin: 0;
 }
 
-/* Beløbene på budgetkortene */
-
+/* BelÃ¸bene pÃ¥ budgetkortene */
 #samletIndtaegt,
 #samletUdgift,
 #saldo,
@@ -238,19 +201,14 @@ p {
     color: #243728;
 }
 
-
 /* 6. DE TRE NEDERSTE BOKSE */
-
 /* Ny postering, Mine posteringer og Opsparing */
-
 .bottom-section {
     display: grid;
     grid-template-columns: 1.3fr 1.3fr 0.8fr;
     gap: 20px;
     align-items: stretch;
 }
-
-/* Fælles design af boksene */
 
 .beregner,
 .posteringer,
@@ -261,19 +219,14 @@ p {
     min-width: 0;
 }
 
-/* Overskrifter i boksene */
-
 .beregner h2,
 .posteringer h2,
 .savings h2 {
     margin-top: 0;
 }
 
-
 /* 7. INPUTFELTER OG KNAPPER */
-
-/* Fælles design af inputfelter og kategorier */
-
+/* FÃ¦lles design af inputfelter og kategorier */
 input,
 select {
     background-color: #fbd5d5;
@@ -287,14 +240,11 @@ select {
     font-family: Blippo;
 }
 
-/* Skrifttype i placeholders */
-
 input::placeholder {
     font-family: Blippo;
 }
 
-/* Fælles design af knapper */
-
+/* FÃ¦lles design af knapper */
 button {
     background-color: #f6bcbc;
     border: none;
@@ -305,17 +255,12 @@ button {
     font-family: Blippo;
 }
 
-/* Ændrer farve ved hover */
-
 button:hover {
     background-color: #edaaaa;
 }
 
-
 /* 8. NY POSTERING */
-
-/* Inputfelt og kategori på samme række */
-
+/* Inputfelt og kategori pÃ¥ samme rÃ¦kke */
 .input-row {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -331,8 +276,6 @@ button:hover {
     margin: 0;
 }
 
-/* Knapperne fylder hele bredden */
-
 .indtaegter button,
 .udgifter button {
     display: block;
@@ -341,18 +284,13 @@ button:hover {
     margin: 0;
 }
 
-/* Afstand mellem indtægter og udgifter */
-
 .indtaegter,
 .udgifter {
     margin-bottom: 20px;
 }
 
-
 /* 9. MINE POSTERINGER */
-
 /* Fjerner punkttegn fra listen */
-
 #transaktionListe {
     list-style: none;
     padding: 0;
@@ -360,7 +298,6 @@ button:hover {
 }
 
 /* Placering af posteringer og Fjern-knapper */
-
 #transaktionListe li {
     display: flex;
     justify-content: space-between;
@@ -370,11 +307,7 @@ button:hover {
     border-bottom: 1px solid #fbd5d5;
 }
 
-
 /* 10. OPSPARING */
-
-/* Placering af elementerne i opsparingsboksen */
-
 .savings {
     display: flex;
     flex-direction: column;
@@ -382,23 +315,17 @@ button:hover {
     gap: 3px;
 }
 
-/* Overskriften Opsparing */
-
 .savings h2 {
     align-self: flex-start;
     margin: 0 0 10px 0;
 }
 
-/* Tekst i opsparingsboksen */
-
 .savings p {
     font-size: 16px;
 }
 
-/* PROGRESSBAR */
-
+/* 10.1 OpsparingssÃ¸jle */
 /* Baggrunden til progressbaren */
-
 .progress-container {
     width: 35px;
     height: 200px;
@@ -411,7 +338,6 @@ button:hover {
 }
 
 /* Den farvede del, som vokser med opsparingen */
-
 .progress-bar {
     width: 100%;
     height: 0%;
@@ -420,8 +346,7 @@ button:hover {
     transition: height 0.3s ease;
 }
 
-/* Viser opsparet beløb og procent */
-
+/* Viser opsparet belÃ¸b og procent */
 #opsparingStatus,
 #progress-text {
     text-align: center;
@@ -434,16 +359,12 @@ button:hover {
     color: #a65e6a;
 }
 
-/* Inputfelter i opsparing */
-
 .savings input {
     display: block;
     width: 100%;
     margin: 3px 0;
     box-sizing: border-box;
 }
-
-/* Knapper i opsparing */
 
 .savings button {
     display: block;
@@ -452,8 +373,6 @@ button:hover {
     box-sizing: border-box;
 }
 
-/* Overskrifter i opsparing */
-
 .savings h3 {
     font-size: 18px;
     margin: 10px 0 5px;
@@ -461,11 +380,7 @@ button:hover {
     width: 100%;
 }
 
-
 /* 11. FOOTER */
-
-/* Hele footeren */
-
 .footer {
     background-color: #243728;
     color: white;
@@ -474,7 +389,6 @@ button:hover {
 }
 
 /* Fordeler oplysningerne i tre kolonner */
-
 .footer-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -482,16 +396,12 @@ button:hover {
     text-align: left;
 }
 
-/* Overskrifter i footeren */
-
 .footer h3 {
     font-family: 'Playfair Display', serif;
     font-size: 20px;
     font-weight: 500;
     margin: 0 0 15px;
 }
-
-/* Tekst i footeren */
 
 .footer p {
     font-family: 'Inter', sans-serif;
@@ -501,7 +411,6 @@ button:hover {
 }
 
 /* Nederste del med copyright */
-
 .footer-bottom {
     border-top: 1px solid #879b83;
     margin-top: 25px;
@@ -516,16 +425,10 @@ button:hover {
     font-size: 12px;
 }
 
-
 /* 12. OVERBLIK */
-
-/* Placering af overblikssidens indhold */
-
 .overblik {
     padding: 30px 40px;
 }
-
-/* Overskrift og introduktion */
 
 .overblik-intro h1 {
     font-family: 'Playfair Display', serif;
@@ -540,14 +443,11 @@ button:hover {
 }
 
 /* Placering af diagram og opsparingsoversigt */
-
 .overblik-statistik {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
-
-/* Design af de to bokse */
 
 .udgiftsfordeling,
 .overblik-opsparing {
@@ -557,8 +457,6 @@ button:hover {
     min-height: 300px;
 }
 
-/* Overskrifter i boksene */
-
 .overblik-statistik h2 {
     font-family: 'Playfair Display', serif;
     font-size: 25px;
@@ -567,7 +465,6 @@ button:hover {
 }
 
 /* Cirkeldiagram */
-
 #udgiftsdiagram {
     width: 220px;
     height: 220px;
@@ -577,14 +474,11 @@ button:hover {
 }
 
 /* Placering af genvejsknapper */
-
 .overblik-genveje {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
-
-/* Design af genvejsknapper */
 
 .overblik-genveje a {
     background-color: #405544;
@@ -597,22 +491,17 @@ button:hover {
     font-size: 18px;
 }
 
-/* Farve ved hover */
-
 .overblik-genveje a:hover {
     background-color: #243728;
 }
 
 /* Kategorioversigt under cirkeldiagrammet */
-
 #diagramKategorier {
     display: flex;
     flex-direction: column;
     gap: 12px;
     margin-top: 20px;
 }
-
-/* Placering af kategoriens oplysninger */
 
 .diagram-raekke {
     display: flex;
@@ -621,8 +510,6 @@ button:hover {
     font-size: 15px;
 }
 
-/* Kategoriens farvemarkering */
-
 .kategori-farve {
     width: 14px;
     height: 14px;
@@ -630,19 +517,13 @@ button:hover {
     flex-shrink: 0;
 }
 
-/* Placering af beløb og procent */
-
 .kategori-beloeb {
     margin-left: auto;
 }
 
-
 /* 13. RESPONSIVT DESIGN */
-
-/* Tilpasser hjemmesiden til mindre skærme */
-
+/* Tilpasser hjemmesiden til mindre skÃ¦rme */
 @media (max-width: 900px) {
-
     .navbar {
         flex-direction: column;
         gap: 15px;
@@ -679,11 +560,8 @@ button:hover {
     }
 }
 
-
 /* Tilpasser hjemmesiden til mobil */
-
 @media (max-width: 700px) {
-
     .footer-container {
         grid-template-columns: 1fr;
     }
@@ -711,5 +589,318 @@ button:hover {
 
     .logo-link span {
         font-size: 24px;
+    }
+}
+
+/* 14. DEL REGNINGEN */
+/* 14.1 Sidens layout */
+.delregning {
+    padding: 40px;
+}
+
+.delregning-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Design af de tre hvide bokse */
+.ny-regning,
+.regning-fordeling,
+.gemte-regninger {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.gemte-regninger {
+    margin-top: 20px;
+}
+
+.delregning h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #243728;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* 14.2 Inputfelter og knapper */
+.regning-felt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.regning-felt label,
+.tilfoej-kontakt label {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #405544;
+}
+
+.delregning input[type="text"],
+.delregning input[type="number"],
+.delregning select {
+    background-color: #f3f0e9;
+    color: #243728;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 12px 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* NÃ¥r brugeren klikker pÃ¥ et inputfelt */
+.delregning input[type="text"]:focus,
+.delregning input[type="number"]:focus,
+.delregning select:focus {
+    outline: none;
+    border-color: #879b83;
+}
+
+.delregning input::placeholder {
+    color: #879b83;
+}
+
+.delregning button {
+    background-color: #405544;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.delregning button:hover {
+    background-color: #243728;
+}
+
+#tilfoejKontakt {
+    width: 100%;
+}
+
+#gemRegning {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+}
+
+.delregning input::placeholder {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #879b83;
+}
+
+/* 14.3 Deltagere og kontakter */
+.deltager-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+    margin-bottom: 30px;
+}
+
+#deltagerListe {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.delregning input[type="checkbox"] {
+    accent-color: #879b83;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.tilfoej-kontakt {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ny-regning h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* 14.4 Fordeling af regningen */
+.regning-fordeling {
+    display: flex;
+    flex-direction: column;
+}
+
+#fordelingsListe {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fordeling-raekke {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #d8dfd3;
+    font-size: 16px;
+}
+
+.fordeling-beloeb {
+    font-weight: 600;
+    color: #243728;
+}
+
+/* Samlet tilgodehavende eller gÃ¦ld */
+.regning-resultat {
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+#regningStatus {
+    font-size: 15px;
+    color: #879b83;
+    margin-bottom: 8px;
+}
+
+.regning-resultat h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: #243728;
+    margin: 0;
+}
+
+/* 14.5 Gemte regninger */
+#regningsliste {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gemt-regning {
+    background-color: #f3f0e9;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Regningens overskrift og sletknap */
+.gemt-regning-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.gemt-regning h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.gemt-regning p {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.delregning .slet-regning {
+    background-color: #a34343;
+    color: white;
+    padding: 10px 20px;
+}
+
+.delregning .slet-regning:hover {
+    background-color: #803333;
+}
+
+/* Tilgodehavende */
+.regning-tilgode {
+    color: #405544;
+    font-weight: 600;
+}
+
+/* GÃ¦ld */
+.regning-gaeld {
+    color: #a34343;
+    font-weight: 600;
+}
+
+/* 14.6 Sletning af kontakter */
+.kontakt-raekke {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slet-kontakt {
+    opacity: 0;
+    background: transparent;
+    color: #a34343;
+    border: none;
+    padding: 2px 8px;
+    font-size: 20px;
+    cursor: pointer;
+    width: auto;
+    transition: opacity 0.2s;
+}
+
+.kontakt-raekke:hover .slet-kontakt,
+.kontakt-raekke:focus-within .slet-kontakt {
+    opacity: 1;
+}
+
+.slet-kontakt:hover {
+    background-color: #f3f0e9;
+    color: #a34343;
+}
+
+@media (hover: none) {
+    .slet-kontakt {
+        opacity: 1;
+    }
+}
+
+/* 14.7 Responsivt design */
+@media (max-width: 900px) {
+    .delregning {
+        padding: 20px;
+    }
+
+    .delregning-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .delregning {
+        padding: 15px;
+    }
+
+    .deltager-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ny-regning,
+    .regning-fordeling,
+    .gemte-regninger {
+        padding: 20px;
+    }
+
+    .gemt-regning-header {
+        flex-wrap: wrap;
+    }
+
+    .fordeling-raekke {
+        gap: 15px;
     }
 }
