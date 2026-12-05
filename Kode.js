@@ -106,6 +106,7 @@ function tilfoejTransaktion(beloeb, type, kategori) {
 
     renderBudget();
     renderTransaktioner();
+    renderUdgiftsdiagram(); // Opdaterer cirkeldiagrammet
 }
 
 
@@ -177,6 +178,7 @@ function fjernTransaktion(id) {
 
     // Opdaterer visningen
     renderBudget();
+    renderUdgiftsdiagram(); // Opdaterer cirkeldiagrammet
     renderTransaktioner();
     renderOpsparing();
 }
