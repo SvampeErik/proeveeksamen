@@ -15,6 +15,7 @@
     <script src="Kode.js" defer></script>
     
 </head>
+
 <body>
     
   <!-- 1. NAVIGATIONSBAR -->
@@ -193,6 +194,10 @@
                     Tilføj kategori
                 </button>
 
+                <button type="button" id="loginKnap">
+                    Login
+                </button>
+
             </section>
 
         </div>
@@ -269,6 +274,24 @@
 
     </footer>
 
+    <div id="loginPopup" class="popup">
+    <div class="popupIndhold">
 
+        <span id="lukPopup" class="lukPopup">&times;</span>
+
+        <h2>Log ind</h2>
+
+        <form id="loginForm">
+            <label for="loginBrugernavn">Brugernavn</label>
+            <input type="text" id="loginBrugernavn" required>
+
+            <label for="loginKodeord">Kodeord</label>
+            <input type="password" id="loginKodeord" required>
+
+            <button type="submit">Log ind</button>
+        </form>
+
+    </div>
+</div>
 </body>
 </html>

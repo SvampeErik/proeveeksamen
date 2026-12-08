@@ -1387,3 +1387,215 @@ button:hover {
     margin: 0 0 20px;
 }
 
+/* 17.5 Inputfelter og knapper */
+
+.opsparing-felt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.opsparing-felt label {
+    font-size: 15px;
+    color: #657561;
+}
+
+.opsparing input {
+    background-color: #f3f0e9;
+    color: #243728;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 12px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.opsparing input::placeholder {
+    font-family: 'Inter', sans-serif;
+    color: #879b83;
+}
+
+.opsparing input:focus {
+    outline: none;
+    border-color: #879b83;
+}
+
+.opsparing button {
+    background-color: #405544;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 12px;
+    width: 100%;
+    margin: auto 0 0;
+    cursor: pointer;
+}
+
+.opsparing button:hover {
+    background-color: #243728;
+}
+
+/* 17.6 Individuelle progressbars */
+
+.opsparingskort .opsparingsbeloeb {
+    font-size: 20px;
+    font-weight: 600;
+    color: #243728;
+    margin: 0 0 5px;
+}
+
+.opsparingskort .opsparingsprocent {
+    font-size: 14px;
+    color: #657561;
+    margin: 0 0 12px;
+}
+
+.opsparings-progress {
+    width: 100%;
+    height: 12px;
+    background-color: #d8dfd3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.opsparings-progress-fyld {
+    height: 100%;
+    background-color: #879b83;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* 17.7 Responsivt design */
+
+@media (max-width: 1000px) {
+
+    .opsparingsmaal-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .opsparing {
+        padding: 20px;
+    }
+
+    .opsparingsmaal-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* 17.9 Opsparingsmål på Overblik */
+
+.overblik-opsparingsmaal {
+    padding: 15px 0;
+    border-bottom: 1px solid #d8dfd3;
+}
+
+.overblik-opsparingsmaal:last-child {
+    border-bottom: none;
+}
+
+.overblik-opsparingsmaal h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.overblik-opsparingsmaal p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #657561;
+}
+
+.overblik-opsparingsmaal .opsparings-progress {
+    margin: 10px 0;
+}
+
+/* 17.8 Knapper til opsparingsmål */
+
+/* Tilføj opsparing */
+
+.opsparingskort .indsaet-maal {
+    background-color: #405544;
+    color: white;
+    margin-top: 10px;
+}
+
+/* Fjern opsparing */
+
+.opsparingskort .haev-maal {
+    background-color: transparent;
+    color: #405544;
+    border: 1px solid #405544;
+    margin-top: 10px;
+}
+
+.opsparingskort .haev-maal:hover {
+    background-color: #d8dfd3;
+}
+
+/* Slet opsparingsmål */
+
+.opsparingskort .slet-maal {
+    background-color: transparent;
+    color: #a34343;
+    border: none;
+    border-top: 1px solid #d8dfd3;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 400;
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.opsparingskort .slet-maal:hover {
+    background-color: transparent;
+    color: #812e2e;
+    text-decoration: underline;
+}
+
+/* Login popup*/
+/* .popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.popupIndhold {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    width: 300px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.popupIndhold input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+}
+
+.lukPopup {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+} */

@@ -42,6 +42,11 @@ const progressBar = document.querySelector(".progress-bar");
 const progressText = document.getElementById("progress-text");
 const opsparingStatus = document.getElementById("opsparingStatus");
 
+// Login o popup
+const loginKnap = document.getElementById("loginKnap");
+const loginPopup = document.getElementById("loginPopup");
+const lukPopup = document.getElementById("lukPopup");
+
 
 // 3. FUNKTIONER TIL BUDGETTET
 
@@ -125,7 +130,7 @@ function renderBudget() {
     if (opsparingKort) {
 
         opsparingKort.textContent =
-            opsparet.toLocaleString("da-DK");
+            hentSamletNyOpsparing().toLocaleString("da-DK");
     }
 }
 
@@ -149,7 +154,7 @@ function tilfoejTransaktion(beloeb, type, kategori) {
 
     renderBudget();
     renderTransaktioner();
-    renderUdgiftsdiagram(); // Opdaterer cirkeldiagrammet
+    renderUdgiftsdiagram();
 }
 
 
@@ -197,35 +202,75 @@ function renderTransaktioner() {
 function fjernTransaktion(id) {
 
     // Finder den valgte transaktion
+
     const fjernet = transaktioner.find(function (transaktion) {
         return transaktion.id === id;
     });
 
-    // Retter opsparingen, hvis det var en opsparingspostering
-    if (fjernet && fjernet.type === "opsparing") {
+    if (!fjernet) {
+        return;
+    }
+
+    // Kontrollerer om opsparingsmålet stadig eksisterer
+
+    if (fjernet.opsparingspostering) {
+
+        let maalFindes = hentOpsparingsmaal().some(function (maal) {
+            return maal.id === fjernet.maalId;
+        });
+
+        if (maalFindes) {
+            alert("Opsparingsposteringer ændres på siden Opsparing.");
+            return;
+        }
+
+        // Bekræfter sletning af posteringen
+
+        if (!confirm("Vil du slette posteringen fra dit budget?")) {
+            return;
+        }
+
+        // Fjerner den tilhørende budgetkategori
+
+        budgetKategorier = budgetKategorier.filter(function (kategori) {
+            return kategori.id !== fjernet.kategoriId;
+        });
+
+        localStorage.setItem(
+            "budgetKategorier",
+            JSON.stringify(budgetKategorier)
+        );
+    }
+
+    // Retter den tidligere opsparingsfunktion
+
+    if (fjernet.type === "opsparing") {
 
         if (fjernet.kategori === "Indsat på opsparing") {
             opsparet = Math.max(0, opsparet - fjernet.beloeb);
-
         } else {
             opsparet = opsparet + fjernet.beloeb;
         }
     }
 
-    // Beholder alle andre transaktioner
+    // Fjerner transaktionen
+
     transaktioner = transaktioner.filter(function (transaktion) {
         return transaktion.id !== id;
     });
 
-    localStorage.setItem("transaktioner", JSON.stringify(transaktioner));
+    localStorage.setItem(
+        "transaktioner",
+        JSON.stringify(transaktioner)
+    );
 
     // Opdaterer visningen
+
     renderBudget();
-    renderUdgiftsdiagram(); // Opdaterer cirkeldiagrammet
+    renderUdgiftsdiagram();
     renderTransaktioner();
     renderOpsparing();
 }
-
 
 // 5. FUNKTION TIL OPSPARING
 
@@ -395,11 +440,13 @@ function beregnUdgiftsfordeling() {
 
     let budget = hentAktueltBudget();
 
+    let haevetOpsparing = 0;
+
     // Gennemgår alle kategorier
 
     for (const kategori of budget) {
 
-        // Medregner kun faktiske udgifter
+        // Medregner faktiske udgifter
 
         if (
             kategori.type === "udgift" &&
@@ -408,22 +455,44 @@ function beregnUdgiftsfordeling() {
 
             let navn = kategori.navn;
 
-            // Opretter kategorien, hvis den ikke findes
-
             if (!kategorier[navn]) {
 
                 kategorier[navn] = 0;
             }
 
-            // Lægger beløbet til kategorien
-
             kategorier[navn] += Number(kategori.faktiskBeloeb);
+        }
+
+        // Finder hævninger fra opsparingen
+
+        if (
+            kategori.type === "indtægt" &&
+            kategori.opsparingspostering
+        ) {
+
+            haevetOpsparing += Number(kategori.faktiskBeloeb);
+        }
+    }
+
+    // Trækker hævninger fra opsparingsudgiften
+
+    if (kategorier["Opsparing"]) {
+
+        kategorier["Opsparing"] = Math.max(
+            0,
+            kategorier["Opsparing"] - haevetOpsparing
+        );
+
+        // Fjerner kategorien, hvis beløbet er 0
+
+        if (kategorier["Opsparing"] === 0) {
+
+            delete kategorier["Opsparing"];
         }
     }
 
     return kategorier;
 }
-
 
 // 10. CIRKELDIAGRAM
 
@@ -442,20 +511,20 @@ function renderUdgiftsdiagram() {
 
     let kategorier = beregnUdgiftsfordeling();
 
-// Farver til diagrammet
+    // Farver til diagrammet
 
-let farver = [
-    "#879b83",
-    "#243628",
-    "#bca683",
-    "#d8dfd3",
-    "#a8735b",
-    "#60776f",
-    "#d5c29d",
-    "#78654e",
-    "#a4ad79",
-    "#a88e99"
-];
+    let farver = [
+        "#879b83",
+        "#243628",
+        "#bca683",
+        "#d8dfd3",
+        "#a8735b",
+        "#60776f",
+        "#d5c29d",
+        "#78654e",
+        "#a4ad79",
+        "#a88e99"
+    ];
 
     // Fjerner det tidligere diagram
     if (udgiftsChart) {
@@ -609,15 +678,12 @@ if (document.querySelector(".mitbudget")) {
 
     function synkroniserKategoriTransaktion(kategori) {
 
-        // Finder en eksisterende transaktion til kategorien
         const eksisterendeTransaktion = transaktioner.find(function (transaktion) {
             return transaktion.kategoriId === kategori.id;
         });
 
-        // Hvis det faktiske beløb er større end 0
         if (kategori.faktiskBeloeb > 0) {
 
-            // Opdaterer transaktionen, hvis den allerede findes
             if (eksisterendeTransaktion) {
 
                 eksisterendeTransaktion.beloeb = kategori.faktiskBeloeb;
@@ -626,7 +692,6 @@ if (document.querySelector(".mitbudget")) {
 
             } else {
 
-                // Opretter en ny transaktion
                 transaktioner.push({
                     id: Date.now(),
                     kategoriId: kategori.id,
@@ -638,25 +703,23 @@ if (document.querySelector(".mitbudget")) {
 
         } else if (eksisterendeTransaktion) {
 
-            // Fjerner transaktionen, hvis beløbet er 0
             transaktioner = transaktioner.filter(function (transaktion) {
                 return transaktion.kategoriId !== kategori.id;
             });
         }
 
-        // Gemmer transaktionerne
         localStorage.setItem(
             "transaktioner",
             JSON.stringify(transaktioner)
         );
 
-        // Opdaterer budget og diagram
         renderBudget();
         renderTransaktioner();
         renderUdgiftsdiagram();
     }
 
-    // 11.3 Finder kategorier for den valgte måned
+
+    // 11.4 Finder kategorier for den valgte måned
 
     function maanedensKategorier() {
 
@@ -667,7 +730,7 @@ if (document.querySelector(".mitbudget")) {
     }
 
 
-    // 11.4 Viser kategorierne i tabellen
+    // 11.5 Viser kategorierne i tabellen
 
     function renderKategorier() {
 
@@ -712,7 +775,17 @@ if (document.querySelector(".mitbudget")) {
             // Samler kategorinavn og sletknap
 
             navnContainer.appendChild(navnTekst);
-            navnContainer.appendChild(sletKnap);
+
+            // Undersøger om opsparingsmålet stadig eksisterer
+            
+            let aktivtOpsparingsmaal = hentOpsparingsmaal().some(function (maal) {
+                return maal.id === kategori.maalId;
+            });
+            
+            // Viser sletknappen, hvis opsparingsmålet ikke længere findes
+            if (!kategori.opsparingspostering || !aktivtOpsparingsmaal) {
+                navnContainer.appendChild(sletKnap);
+}
 
             navn.appendChild(navnContainer);
 
@@ -756,7 +829,7 @@ if (document.querySelector(".mitbudget")) {
     }
 
 
-    // 11.5 Beregner budgetkortene
+    // 11.6 Beregner budgetkortene
 
     function renderBudgetkort() {
 
@@ -807,7 +880,7 @@ if (document.querySelector(".mitbudget")) {
     }
 
 
-    // 11.6 Tilføjer en ny kategori
+    // 11.7 Tilføjer en ny kategori
 
     tilfoejKategoriKnap.addEventListener("click", function () {
 
@@ -867,9 +940,17 @@ if (document.querySelector(".mitbudget")) {
     });
 
 
-    // 11.7 Sletter en kategori
+    // 11.8 Sletter en kategori
 
     function sletKategori(id) {
+
+        const kategori = budgetKategorier.find(k => k.id === id);
+
+        if (kategori && kategori.opsparingspostering) {
+
+            alert("Opsparingsposteringer ændres på siden Opsparing.");
+            return;
+        }
 
         // Spørger brugeren inden sletning
 
@@ -897,7 +978,7 @@ if (document.querySelector(".mitbudget")) {
     }
 
 
-    // 11.8 Opdaterer budgettet ved skift af måned
+    // 11.9 Opdaterer budgettet ved skift af måned
 
     budgetMaaned.addEventListener("change", function () {
 
@@ -905,7 +986,7 @@ if (document.querySelector(".mitbudget")) {
     });
 
 
-    // 11.9 Viser budgettet ved sidens start
+    // 11.10 Viser budgettet ved sidens start
 
     renderKategorier();
 }
@@ -1555,32 +1636,33 @@ if (document.querySelector(".maanedsoversigt")) {
     let maanedsChart = null;
 
 
-    // 13.4 Henter månedens udgifter fra Mit budget
-
-   // 13.4 Henter og samler månedens udgifter fra Mit budget
+// 13.4 Henter og samler månedens udgifter fra Mit budget
 
 function hentMaanedensUdgifter() {
 
     let kategorier =
         JSON.parse(localStorage.getItem("budgetKategorier")) || [];
 
-    // Filtrerer efter den valgte måned og udgifter
+    // Finder den valgte måneds kategorier
 
-    let udgifter = kategorier.filter(function (kategori) {
+    let maanedensKategorier = kategorier.filter(function (kategori) {
 
-        return kategori.maaned === oversigtMaaned.value &&
-               kategori.type === "udgift";
+        return kategori.maaned === oversigtMaaned.value;
     });
 
+    // Finder månedens udgifter
 
-    // Samler kategorier med samme navn
+    let udgifter = maanedensKategorier.filter(function (kategori) {
+
+        return kategori.type === "udgift";
+    });
 
     let samledeKategorier = [];
 
 
-    for (const kategori of udgifter) {
+    // Samler kategorier med samme navn
 
-        // Undersøger, om kategorien allerede findes
+    for (const kategori of udgifter) {
 
         let eksisterendeKategori = samledeKategorier.find(
             function (element) {
@@ -1589,10 +1671,7 @@ function hentMaanedensUdgifter() {
             }
         );
 
-
         if (eksisterendeKategori) {
-
-            // Lægger beløbene sammen
 
             eksisterendeKategori.planlagtBeloeb +=
                 Number(kategori.planlagtBeloeb);
@@ -1602,8 +1681,6 @@ function hentMaanedensUdgifter() {
 
         } else {
 
-            // Opretter kategorien, hvis den ikke findes
-
             samledeKategorier.push({
 
                 navn: kategori.navn,
@@ -1612,6 +1689,41 @@ function hentMaanedensUdgifter() {
 
             });
         }
+    }
+
+
+    // Beregner månedens hævninger fra opsparingen
+
+    let haevetOpsparing = 0;
+
+    for (const kategori of maanedensKategorier) {
+
+        if (
+            kategori.type === "indtægt" &&
+            kategori.opsparingspostering
+        ) {
+
+            haevetOpsparing += Number(kategori.faktiskBeloeb);
+        }
+    }
+
+
+    // Finder opsparingskategorien
+
+    let opsparing = samledeKategorier.find(function (kategori) {
+
+        return kategori.navn === "Opsparing";
+    });
+
+
+    // Modregner hævninger i opsparingsudgiften
+
+    if (opsparing) {
+
+        opsparing.faktiskBeloeb = Math.max(
+            0,
+            opsparing.faktiskBeloeb - haevetOpsparing
+        );
     }
 
     return samledeKategorier;
@@ -1930,3 +2042,508 @@ function hentMaanedensUdgifter() {
 
     renderMaanedsoversigt();
 }
+
+// 14. OPSPARING
+
+// 14.1 Fælles funktioner til opsparingsdata
+
+function hentOpsparingsmaal() {
+
+    return JSON.parse(localStorage.getItem("opsparingsmaalListe")) || [];
+}
+
+
+function hentSamletNyOpsparing() {
+
+    return hentOpsparingsmaal().reduce(
+        (sum, maal) => sum + Number(maal.opsparet), 0
+    );
+}
+
+
+// 14.2 Registrerer en overførsel i den aktuelle måned
+
+function registrerOpsparing(maal, beloeb, type) {
+
+    let dato = new Date();
+
+    let maaned = dato.getFullYear() + "-" +
+        String(dato.getMonth() + 1).padStart(2, "0");
+
+    let id = Date.now();
+
+    let navn = type === "udgift" ? "Opsparing" : "Hævet opsparing";
+
+
+    // Opretter en automatisk budgetkategori
+
+    let kategori = {
+
+        id: id,
+        navn: navn,
+        type: type,
+        planlagtBeloeb: 0,
+        faktiskBeloeb: beloeb,
+        maaned: maaned,
+        opsparingspostering: true,
+        maalId: maal.id
+
+    };
+
+
+    // Tilføjer kategorien til Mit budget
+
+    budgetKategorier.push(kategori);
+
+
+    // Opretter en postering
+
+    transaktioner.push({
+
+        id: id,
+        kategoriId: id,
+        kategori: navn,
+        type: type,
+        beloeb: beloeb,
+        maaned: maaned,
+        opsparingspostering: true,
+        maalId: maal.id
+
+    });
+
+
+    // Gemmer kategorier og posteringer i localStorage
+
+    localStorage.setItem(
+        "budgetKategorier",
+        JSON.stringify(budgetKategorier)
+    );
+
+    localStorage.setItem(
+        "transaktioner",
+        JSON.stringify(transaktioner)
+    );
+}
+
+
+// 14.3 Funktioner på opsparingssiden
+
+if (document.querySelector(".dashboard.opsparing")) {
+
+    // Henter eksisterende opsparingsmål
+
+    let maalene = hentOpsparingsmaal();
+
+
+    // Finder HTML-elementerne
+
+    const maalNavn = document.getElementById("maalNavn");
+    const maalBeloeb = document.getElementById("maalBeloeb");
+    const maalListe = document.getElementById("opsparingsmaalListe");
+    const samletOpsparing = document.getElementById("samletOpsparing");
+
+
+    // Gemmer og opdaterer opsparingsmålene
+
+    function gemOgVis() {
+
+        localStorage.setItem(
+            "opsparingsmaalListe",
+            JSON.stringify(maalene)
+        );
+
+        renderOpsparingsmaal();
+    }
+
+
+    // Opretter et nyt opsparingsmål
+
+    document.getElementById("opretOpsparingsmaal")
+        .addEventListener("click", function () {
+
+            let navn = maalNavn.value.trim();
+            let beloeb = Number(maalBeloeb.value);
+
+
+            // Kontrollerer brugerens input
+
+            if (
+                !navn ||
+                !Number.isFinite(beloeb) ||
+                beloeb <= 0 ||
+                !maalBeloeb.checkValidity()
+            ) {
+
+                alert("Indtast et navn og et gyldigt målbeløb.");
+                return;
+            }
+
+
+            // Tilføjer det nye mål til arrayet
+
+            maalene.push({
+
+                id: Date.now(),
+                navn: navn,
+                maal: beloeb,
+                opsparet: 0
+
+            });
+
+
+            // Nulstiller inputfelterne
+
+            maalNavn.value = "";
+            maalBeloeb.value = "";
+
+            gemOgVis();
+        });
+
+
+    // 14.4 Indsætter eller hæver penge
+
+    function flytPenge(maal, input, type) {
+
+        let beloeb = Number(input.value);
+
+
+        // Kontrollerer at beløbet er gyldigt
+
+        if (
+            !Number.isFinite(beloeb) ||
+            beloeb <= 0 ||
+            !input.checkValidity()
+        ) {
+
+            alert("Indtast et gyldigt beløb.");
+            return;
+        }
+
+
+        // Kontrollerer at brugeren ikke hæver for meget
+
+        if (type === "indtægt" && beloeb > maal.opsparet) {
+
+            alert("Du kan ikke hæve mere end du har sparet op.");
+            return;
+        }
+
+
+        // Indsætter eller hæver beløbet
+
+        if (type === "udgift") {
+
+            maal.opsparet =
+                Math.round((maal.opsparet + beloeb) * 100) / 100;
+
+        } else {
+
+            maal.opsparet =
+                Math.round((maal.opsparet - beloeb) * 100) / 100;
+        }
+
+
+        // Registrerer overførslen i budgettet
+
+        registrerOpsparing(maal, beloeb, type);
+
+
+        // Gemmer og opdaterer opsparingen
+
+        gemOgVis();
+    }
+
+
+    // 14.5 Sletter et mål og tilbagefører pengene
+
+    function sletMaal(maal) {
+
+        // Spørger brugeren inden sletning
+
+        if (!confirm("Slet målet og tilbagefør de opsparede penge?")) {
+
+            return;
+        }
+
+
+        // Tilbagefører de resterende penge til budgettet
+
+        if (maal.opsparet > 0) {
+
+            registrerOpsparing(
+                maal,
+                maal.opsparet,
+                "indtægt"
+            );
+        }
+
+
+        // Beholder alle andre opsparingsmål
+
+        maalene = maalene.filter(function (element) {
+
+            return element.id !== maal.id;
+        });
+
+
+        // Gemmer og opdaterer opsparingsmålene
+
+        gemOgVis();
+    }
+
+
+    // 14.6 Viser opsparingskortene
+
+    function renderOpsparingsmaal() {
+
+        maalListe.innerHTML = "";
+
+
+        // Gennemgår alle opsparingsmål
+
+        for (const maal of maalene) {
+
+
+            // Beregner hvor stor en del af målet der er nået
+
+            let procent = maal.opsparet / maal.maal * 100;
+
+
+            // Opretter et opsparingskort
+
+            let kort = document.createElement("section");
+
+            kort.className = "opsparingskort";
+
+
+            // Opretter kortets HTML-indhold
+
+            kort.innerHTML = `
+
+                <h2></h2>
+
+                <p class="opsparingsbeloeb">
+                    ${maal.opsparet.toLocaleString("da-DK")} kr.
+                    af ${maal.maal.toLocaleString("da-DK")} kr.
+                </p>
+
+                <p class="opsparingsprocent">
+                    ${Math.round(procent)}% af målet
+                </p>
+
+                <div class="opsparings-progress">
+
+                    <div class="opsparings-progress-fyld"
+                         style="width: ${Math.min(procent, 100)}%">
+                    </div>
+
+                </div>
+
+                <div class="opsparing-felt">
+
+                    <label for="beloeb-${maal.id}">
+                        Beløb
+                    </label>
+
+                    <input
+                        id="beloeb-${maal.id}"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="0 kr."
+                    >
+
+                </div>
+
+                <button type="button" class="indsaet-maal">
+                    Tilføj opsparing
+                </button>
+
+                <button type="button" class="haev-maal">
+                    Fjern opsparing
+                </button>
+
+                <button type="button" class="slet-maal">
+                    Slet opsparingsmål
+                </button>
+
+            `;
+
+
+            // Viser opsparingsmålets navn
+
+            kort.querySelector("h2").textContent = maal.navn;
+
+
+            // Finder inputfeltet
+
+            let input = kort.querySelector("input");
+
+
+            // Event til Tilføj opsparing
+
+            kort.querySelector(".indsaet-maal")
+                .addEventListener("click", function () {
+
+                    flytPenge(maal, input, "udgift");
+                });
+
+
+            // Event til Fjern opsparing
+
+            kort.querySelector(".haev-maal")
+                .addEventListener("click", function () {
+
+                    flytPenge(maal, input, "indtægt");
+                });
+
+
+            // Event til Slet opsparingsmål
+
+            kort.querySelector(".slet-maal")
+                .addEventListener("click", function () {
+
+                    sletMaal(maal);
+                });
+
+
+            // Tilføjer kortet til listen
+
+            maalListe.appendChild(kort);
+        }
+
+
+        // Opdaterer den samlede opsparing
+
+        samletOpsparing.textContent =
+            hentSamletNyOpsparing().toLocaleString("da-DK");
+    }
+
+
+    // 14.7 Viser opsparingsmålene ved sidens start
+
+    renderOpsparingsmaal();
+}
+
+
+// 15. VISER OPSPARINGSMÅL PÅ OVERBLIK
+
+function renderOpsparingsoverblik() {
+
+
+    // Finder opsparingsboksen på Overblik
+
+    let boks = document.querySelector(".forside-opsparing");
+
+
+    // Stopper funktionen, hvis boksen ikke findes
+
+    if (!boks) {
+
+        return;
+    }
+
+
+    // Nulstiller boksens indhold
+
+    boks.innerHTML = "<h2>Opsparingsmål</h2>";
+
+
+    // Henter de gemte opsparingsmål
+
+    let maalene = hentOpsparingsmaal();
+
+
+    // Hvis der ikke findes nogen opsparingsmål
+
+    if (maalene.length === 0) {
+
+        boks.append("Du har endnu ingen opsparingsmål.");
+
+        return;
+    }
+
+
+    // Gennemgår alle opsparingsmål
+
+    for (const maal of maalene) {
+
+
+        // Opretter en container til målet
+
+        let kort = document.createElement("div");
+
+        kort.className = "overblik-opsparingsmaal";
+
+
+        // Beregner procentdelen af opsparingsmålet
+
+        let procent = maal.opsparet / maal.maal * 100;
+
+
+        // Opretter indholdet
+
+        kort.innerHTML = `
+
+            <h3></h3>
+
+            <p>
+                ${maal.opsparet.toLocaleString("da-DK")} kr.
+                af ${maal.maal.toLocaleString("da-DK")} kr.
+            </p>
+
+            <div class="opsparings-progress">
+
+                <div class="opsparings-progress-fyld"
+                     style="width: ${Math.min(procent, 100)}%">
+                </div>
+
+            </div>
+
+            <p>
+                ${Math.round(procent)}% af målet
+            </p>
+
+        `;
+
+
+        // Viser opsparingsmålets navn
+
+        kort.querySelector("h3").textContent = maal.navn;
+
+
+        // Tilføjer målet til opsparingsboksen
+
+        boks.appendChild(kort);
+    }
+}
+
+
+// 15.1 Viser opsparingsmålene ved sidens start
+
+renderOpsparingsoverblik();
+
+
+/* // 16. Login 
+
+// Finder login-knappen og popupen
+const loginKnap = document.getElementById("loginKnap");
+const loginPopup = document.getElementById("loginPopup");
+const lukPopup = document.getElementById("lukPopup");
+
+// Åbner popupen, når man trykker på login
+loginKnap.addEventListener("click", function() {
+    loginPopup.style.display = "block";
+});
+
+// Lukker popupen, når man trykker på krydset
+lukPopup.addEventListener("click", function() {
+    loginPopup.style.display = "none";
+});
+
+// Lukker popupen, hvis man klikker uden for formularen
+window.addEventListener("click", function(event) {
+    if (event.target === loginPopup) {
+        loginPopup.style.display = "none";
+    }
+}); */
