@@ -3,6 +3,10 @@
 // Henter gemte transaktioner fra localStorage
 let transaktioner = JSON.parse(localStorage.getItem("transaktioner")) || [];
 
+// Henter gemte budgetkategorier 
+let budgetKategorier =
+    JSON.parse(localStorage.getItem("budgetKategorier")) || [];
+
 // Variable til budgettet
 let indtaegter = 0;
 let udgifter = 0;
@@ -504,6 +508,73 @@ renderUdgiftsdiagram();
 
 
 // 11. MIT BUDGET
+// 11. MIT BUDGET
+
+// Finder HTML-elementerne
+const kategoriType = document.getElementById("kategoriType");
+const kategoriNavn = document.getElementById("kategoriNavn");
+const planlagtBeloeb = document.getElementById("planlagtBeloeb");
+const faktiskBeloeb = document.getElementById("faktiskBeloeb");
+const tilfoejKategoriKnap = document.getElementById("tilfoejKategori");
+
+// Gemmer kategorierne i HTML-tabellen
+function renderKategorier() {
+    const kategoriListe = document.getElementById("kategoriListe");
+
+    if (!kategoriListe) return;
+
+    kategoriListe.innerHTML = "";
+
+    budgetKategorier.forEach(function (kategori) {
+        const raekke = document.createElement("tr");
+
+        raekke.innerHTML = `
+            <td>${kategori.type}</td>
+            <td>${kategori.navn}</td>
+            <td>${kategori.planlagtBeloeb} kr.</td>
+            <td>${kategori.faktiskBeloeb} kr.</td>
+        `;
+
+        kategoriListe.appendChild(raekke);
+    });
+}
+
+// Tilføjer en ny kategori
+tilfoejKategoriKnap?.addEventListener("click", function () {
+    const type = kategoriType.value;
+    const navn = kategoriNavn.value.trim();
+    const planlagt = Number(planlagtBeloeb.value);
+    const faktisk = Number(faktiskBeloeb.value);
+
+    if (navn === "" || planlagt < 0 || faktisk < 0) {
+        alert("Udfyld kategorinavn og gyldige beløb.");
+        return;
+    }
+
+    const kategori = {
+        id: Date.now(),
+        type: type,
+        navn: navn,
+        planlagtBeloeb: planlagt,
+        faktiskBeloeb: faktisk
+    };
+
+    budgetKategorier.push(kategori);
+
+    localStorage.setItem(
+        "budgetKategorier",
+        JSON.stringify(budgetKategorier)
+    );
+
+    renderKategorier();
+
+    kategoriNavn.value = "";
+    planlagtBeloeb.value = "";
+    faktiskBeloeb.value = "";
+});
+
+// Viser kategorierne, når siden åbnes
+renderKategorier();
 
 // 11.1 Finder HTML-elementerne
 
