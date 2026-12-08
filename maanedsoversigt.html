@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
      <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ØkonomiKompasset</title>
+    <title>Månedsoversigt | ØkonomiKompasset</title>
 
     <!-- Logo i browserfanen -->
     <link rel="icon" href="Okonomi-logo.png" type="image/png">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="Design.css">
     
 </head>
+
 <body>
       <!-- 1. NAVIGATIONSBAR -->
 
@@ -35,55 +36,117 @@
 
 </header>
 
+<!-- 2. SIDENS HOVEDINDHOLD -->
+
+<main class="dashboard maanedsoversigt">
+
+    <div class="main-content">
+
+        <!-- 2.1 Månedsvælger -->
+
+        <section class="maanedsvaelger">
+
+            <input type="month" id="oversigtMaaned">
+
+        </section>
 
 
-     <!-- 5. FOOTER: FIRMAOPLYSNINGER -->
+        <!-- 2.2 Månedsoversigt -->
+
+        <div class="maanedsoversigt-container">
+
+
+            <!-- UDGIFTSFORDELING -->
+
+            <section class="maaned-udgiftsfordeling">
+
+                <h2>Udgiftsfordeling</h2>
+
+                <div class="maaned-diagram-container">
+
+                    <canvas id="maanedsdiagram"></canvas>
+
+                    <div class="diagram-midte">
+
+                        <span id="maanedSamletUdgift">0 kr.</span>
+
+                        <p>Samlede udgifter</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Kategorier indsættes gennem JavaScript -->
+
+                <div id="maanedDiagramKategorier"></div>
+
+            </section>
+
+
+            <!-- PLANLAGT VS. FAKTISK -->
+
+            <section class="maaned-sammenligning">
+
+                <h2>Planlagt vs. faktisk</h2>
+
+                <!-- Budgetbjælker indsættes gennem JavaScript -->
+
+                <div id="budgetSammenligning"></div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+   <!-- 4. FOOTER -->
 
     <footer class="footer">
 
         <div class="footer-container">
 
-            <!-- OM VIRKSOMHEDEN -->
+            <!-- Om virksomheden -->
+
             <div class="footer-info">
-
-                <h3>BudgetBaddie</h3>
+                <h3>ØkonomiKompasset</h3>
                 <p>Din økonomi. Dit overblik. Dine mål.</p>
-
             </div>
 
+            <!-- Kontaktoplysninger -->
 
-            <!-- KONTAKT -->
             <div class="footer-kontakt">
-
                 <h3>Kontakt</h3>
-                <p>Email: kontakt@budgetbaddie.dk</p>
+                <p>Email: kontakt@OkonomiKompasset.dk</p>
                 <p>Telefon: 12 34 56 78</p>
-
             </div>
 
+            <!-- Firmaoplysninger -->
 
-            <!-- FIRMAOPLYSNINGER -->
             <div class="footer-firma">
-
                 <h3>Firmaoplysninger</h3>
-                <p>BudgetBaddie ApS</p>
+                <p>ØkonomiKompasset ApS</p>
                 <p>CVR: 00 00 00 00</p>
-                <p>Adresse: Budgetvej 10, 1000 København K</p>
-
+                <p>Adresse: Økonomivej 10, 1000 København</p>
             </div>
 
         </div>
 
+        <!-- Copyright -->
 
-        <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
         <div class="footer-bottom">
-
-            <p>2026 BudgetBaddie. Alle rettigheder forbeholdes.</p>
-            <p>Fiktiv virksomhed – studieprojekt</p>
-
+            <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
+            <p>Fiktiv virksomhed – Eksamensprojekt</p>
         </div>
 
-    </footer>
+       </footer>
+
+  <!-- 4. JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="Kode.js"></script>
 
 </body>
 </html>

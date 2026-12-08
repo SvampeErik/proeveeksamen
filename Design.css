@@ -919,3 +919,471 @@ button:hover {
     gap: 20px;
     align-items: start;
 }
+
+/* 15.2 Mine kategorier og Tilføj egen kategori */
+
+.mine-kategorier,
+.ny-kategori {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 350px;
+}
+
+.mitbudget h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* 15.3 Månedsvælger */
+
+#budgetMaaned {
+    background-color: transparent;
+    color: #243728;
+    font-family: 'Inter', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    padding: 5px 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* 15.4 Budgetkort */
+
+.mitbudget .budget-kort {
+    text-align: left;
+    padding: 20px;
+}
+
+.mitbudget .budget-kort h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: #657561;
+    margin-bottom: 8px;
+}
+
+.mitbudget .budget-kort p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #243728;
+}
+
+.mitbudget .budget-kort span {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* 15.5 Kategoritabel */
+
+.kategori-tabel {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+/* Overskrifter i tabellen */
+
+.kategori-tabel th {
+    text-align: left;
+    color: #657561;
+    padding: 12px 0;
+}
+
+/* Fordeling af kolonnerne */
+
+.kategori-tabel th:first-child {
+    width: 60%;
+}
+
+.kategori-tabel th:nth-child(2),
+.kategori-tabel th:nth-child(3) {
+    width: 20%;
+}
+
+/* Rækker i tabellen */
+
+.kategori-tabel td {
+    padding: 12px 0;
+    border-bottom: 1px solid #d8dfd3;
+}
+
+/* Viser overskredet budget med rød tekst */
+
+.over-budget {
+    color: #a34343;
+}
+
+/* 15.6 Inputfelter og knap */
+
+/* Placering af labels og inputfelter */
+
+.kategori-felt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.kategori-felt label {
+    font-size: 14px;
+    color: #657561;
+}
+
+/* Design af inputfelter og dropdown */
+
+.ny-kategori input,
+.ny-kategori select {
+    background-color: #f3f0e9;
+    color: #243728;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 12px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.ny-kategori input::placeholder {
+    font-family: 'Inter', sans-serif;
+    color: #879b83;
+}
+
+/* Markering af det valgte inputfelt */
+
+.ny-kategori input:focus,
+.ny-kategori select:focus {
+    outline: none;
+    border-color: #879b83;
+}
+
+/* Planlagt og faktisk beløb på samme række */
+
+.kategori-beloeb-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.kategori-beloeb-container .kategori-felt {
+    min-width: 0;
+}
+
+/* Tilføj kategori-knappen */
+
+#tilfoejKategori {
+    background-color: #405544;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 12px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+#tilfoejKategori:hover {
+    background-color: #243728;
+}
+
+/* 15.7 Sletning af kategorier */
+
+.kategori-navn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Skjuler sletknappen */
+
+.mitbudget .slet-kategori {
+    opacity: 0;
+    background-color: transparent;
+    color: #a34343;
+    border: none;
+    padding: 2px 8px;
+    margin: 0;
+    font-size: 20px;
+    width: auto;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* Viser sletknappen ved hover */
+
+.kategori-tabel tr:hover .slet-kategori,
+.kategori-tabel tr:focus-within .slet-kategori {
+    opacity: 1;
+}
+
+.mitbudget .slet-kategori:hover {
+    background-color: #f3f0e9;
+    color: #a34343;
+}
+
+/* Viser sletknappen på touchskærme */
+
+@media (hover: none) {
+    .mitbudget .slet-kategori {
+        opacity: 1;
+    }
+}
+
+/* 16. MÅNEDSOVERSIGT */
+
+/* 16.1 Sidens layout */
+
+.maanedsoversigt {
+    padding: 30px 40px;
+}
+
+.maanedsoversigt-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* 16.2 Udgiftsfordeling og sammenligning */
+
+.maaned-udgiftsfordeling,
+.maaned-sammenligning {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 400px;
+}
+
+.maanedsoversigt h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: #243728;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* 16.3 Månedsvælger */
+
+#oversigtMaaned {
+    background-color: transparent;
+    color: #243728;
+    font-family: 'Inter', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    padding: 5px 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* 16.4 Doughnut-diagram */
+
+.maaned-diagram-container {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    max-width: 100%;
+    margin: 20px auto 30px;
+}
+
+#maanedsdiagram {
+    width: 100%;
+    height: 100%;
+}
+
+/* Teksten i midten af diagrammet */
+
+.diagram-midte {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+#maanedSamletUdgift {
+    font-size: 25px;
+    font-weight: 700;
+    color: #243728;
+}
+
+.diagram-midte p {
+    font-size: 12px;
+    color: #657561;
+    margin: 5px 0 0;
+}
+
+/* 16.5 Kategorioversigt */
+
+#maanedDiagramKategorier {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.maanedsoversigt .diagram-raekke {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.maanedsoversigt .kategori-farve {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.maanedsoversigt .kategori-beloeb {
+    margin-left: auto;
+}
+
+/* 16.6 Planlagt vs. faktisk */
+
+#budgetSammenligning {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sammenligning-kategori {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sammenligning-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.sammenligning-navn {
+    font-size: 16px;
+    font-weight: 500;
+    color: #243728;
+}
+
+.sammenligning-beloeb {
+    font-size: 14px;
+    color: #657561;
+}
+
+/* Bjælkens baggrund */
+
+.budgetbjaelke {
+    width: 100%;
+    height: 12px;
+    background-color: #d8dfd3;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Bjælkens opfyldning */
+
+.budgetbjaelke-fyld {
+    height: 100%;
+    background-color: #879b83;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+/* 16.7 Overskredet budget */
+
+.budgetbjaelke-fyld.overskredet {
+    background-color: #a34343;
+}
+
+.budget-advarsel {
+    font-size: 13px;
+    color: #a34343;
+    margin: 0;
+}
+
+/* 17. OPSPARING */
+
+/* 17.1 Sidens layout */
+
+.opsparing {
+    padding: 30px 40px;
+}
+
+.opsparing h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #243728;
+    margin: 0;
+}
+
+/* 17.2 Samlet opsparing */
+
+.samlet-opsparing {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.samlet-opsparing h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #657561;
+    margin: 0 0 8px;
+}
+
+.samlet-opsparing p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #243728;
+    margin: 0;
+}
+
+.samlet-opsparing #samletOpsparing {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* 17.3 Placering af opsparingskort */
+
+.opsparingsmaal-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+#opsparingsmaalListe {
+    display: contents;
+}
+
+/* 17.4 Opsparingskort */
+
+.opsparingskort,
+.nyt-opsparingsmaal {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.opsparingskort h2,
+.nyt-opsparingsmaal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    color: #243728;
+    margin: 0 0 20px;
+}
+

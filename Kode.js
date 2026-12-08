@@ -45,48 +45,87 @@ const opsparingStatus = document.getElementById("opsparingStatus");
 
 // 3. FUNKTIONER TIL BUDGETTET
 
-// Beregner og viser budgettet
+// 3.1 Henter den aktuelle måneds kategorier
+
+function hentAktueltBudget() {
+
+    let kategorier =
+        JSON.parse(localStorage.getItem("budgetKategorier")) || [];
+
+    let dato = new Date();
+
+    let aar = dato.getFullYear();
+    let maaned = String(dato.getMonth() + 1).padStart(2, "0");
+
+    let aktuelMaaned = aar + "-" + maaned;
+
+    return kategorier.filter(function (kategori) {
+
+        return kategori.maaned === aktuelMaaned;
+    });
+}
+
+
+// 3.2 Beregner og viser budgettet
+
 function renderBudget() {
 
-    // Nulstiller tallene, så de beregnes forfra
     indtaegter = 0;
     udgifter = 0;
 
-    // Gennemgår alle transaktioner
-    for (const transaktion of transaktioner) {
+    // Henter kategorierne fra Mit budget
 
-        if (transaktion.type === "indtægt") {
-            indtaegter += transaktion.beloeb;
+    let kategorier = hentAktueltBudget();
 
-        } else if (transaktion.type === "udgift") {
-            udgifter += transaktion.beloeb;
+    // Beregner de samlede indtægter og udgifter
+
+    for (const kategori of kategorier) {
+
+        if (kategori.type === "indtægt") {
+
+            indtaegter += Number(kategori.faktiskBeloeb);
+
+        } else if (kategori.type === "udgift") {
+
+            udgifter += Number(kategori.faktiskBeloeb);
         }
     }
 
     // Beregner rådighedsbeløbet
-    raadighed = indtaegter - udgifter - opsparet;
+
+    raadighed = indtaegter - udgifter;
 
     // Finder budgetkortene
+
     let indtaegtKort = document.getElementById("samletIndtaegt");
     let udgiftKort = document.getElementById("samletUdgift");
     let saldoKort = document.getElementById("saldo");
     let opsparingKort = document.getElementById("samletOpsparing");
 
-    // Opdaterer kortene, hvis de findes på siden
+    // Opdaterer budgetkortene
+
     if (indtaegtKort) {
-        indtaegtKort.textContent = indtaegter;
+
+        indtaegtKort.textContent =
+            indtaegter.toLocaleString("da-DK");
     }
 
     if (udgiftKort) {
-        udgiftKort.textContent = udgifter;
+
+        udgiftKort.textContent =
+            udgifter.toLocaleString("da-DK");
     }
 
     if (saldoKort) {
-        saldoKort.textContent = raadighed;
+
+        saldoKort.textContent =
+            raadighed.toLocaleString("da-DK");
     }
 
     if (opsparingKort) {
-        opsparingKort.textContent = opsparet;
+
+        opsparingKort.textContent =
+            opsparet.toLocaleString("da-DK");
     }
 }
 
@@ -350,21 +389,35 @@ renderOpsparing();
 
 function beregnUdgiftsfordeling() {
 
-    let kategorier = {};
+    let kategorier = Object.create(null);
 
-    for (const transaktion of transaktioner) {
+    // Henter den aktuelle måneds budget
 
-        // Medregner kun udgifter
-        if (transaktion.type === "udgift") {
+    let budget = hentAktueltBudget();
 
-            let kategori = transaktion.kategori;
+    // Gennemgår alle kategorier
+
+    for (const kategori of budget) {
+
+        // Medregner kun faktiske udgifter
+
+        if (
+            kategori.type === "udgift" &&
+            kategori.faktiskBeloeb > 0
+        ) {
+
+            let navn = kategori.navn;
 
             // Opretter kategorien, hvis den ikke findes
-            if (!kategorier[kategori]) {
-                kategorier[kategori] = 0;
+
+            if (!kategorier[navn]) {
+
+                kategorier[navn] = 0;
             }
 
-            kategorier[kategori] += transaktion.beloeb;
+            // Lægger beløbet til kategorien
+
+            kategorier[navn] += Number(kategori.faktiskBeloeb);
         }
     }
 
@@ -389,13 +442,20 @@ function renderUdgiftsdiagram() {
 
     let kategorier = beregnUdgiftsfordeling();
 
-    // Farver til diagrammet
-    let farver = [
-        "#879b83",
-        "#243628",
-        "#bca683",
-        "#d8dfd3"
-    ];
+// Farver til diagrammet
+
+let farver = [
+    "#879b83",
+    "#243628",
+    "#bca683",
+    "#d8dfd3",
+    "#a8735b",
+    "#60776f",
+    "#d5c29d",
+    "#78654e",
+    "#a4ad79",
+    "#a88e99"
+];
 
     // Fjerner det tidligere diagram
     if (udgiftsChart) {
@@ -506,116 +566,349 @@ function renderUdgiftsdiagram() {
 // Viser diagrammet ved sidens start
 renderUdgiftsdiagram();
 
-
-// 11. MIT BUDGET
 // 11. MIT BUDGET
 
-// Finder HTML-elementerne
-const kategoriType = document.getElementById("kategoriType");
-const kategoriNavn = document.getElementById("kategoriNavn");
-const planlagtBeloeb = document.getElementById("planlagtBeloeb");
-const faktiskBeloeb = document.getElementById("faktiskBeloeb");
-const tilfoejKategoriKnap = document.getElementById("tilfoejKategori");
+if (document.querySelector(".mitbudget")) {
 
-// Gemmer kategorierne i HTML-tabellen
-function renderKategorier() {
+    // 11.1 Finder HTML-elementerne
+
+    const budgetMaaned = document.getElementById("budgetMaaned");
+    const kategoriType = document.getElementById("kategoriType");
+    const kategoriNavn = document.getElementById("kategoriNavn");
+    const planlagtBeloeb = document.getElementById("planlagtBeloeb");
+    const faktiskBeloeb = document.getElementById("faktiskBeloeb");
+    const tilfoejKategoriKnap = document.getElementById("tilfoejKategori");
     const kategoriListe = document.getElementById("kategoriListe");
 
-    if (!kategoriListe) return;
 
-    kategoriListe.innerHTML = "";
+    // 11.2 Finder den aktuelle måned
 
-    budgetKategorier.forEach(function (kategori) {
-        const raekke = document.createElement("tr");
+    let dato = new Date();
 
-        raekke.innerHTML = `
-            <td>${kategori.type}</td>
-            <td>${kategori.navn}</td>
-            <td>${kategori.planlagtBeloeb} kr.</td>
-            <td>${kategori.faktiskBeloeb} kr.</td>
-        `;
+    let aar = dato.getFullYear();
+    let maaned = String(dato.getMonth() + 1).padStart(2, "0");
 
-        kategoriListe.appendChild(raekke);
-    });
-}
+    budgetMaaned.value = aar + "-" + maaned;
 
-// Tilføjer en ny kategori
-tilfoejKategoriKnap?.addEventListener("click", function () {
-    const type = kategoriType.value;
-    const navn = kategoriNavn.value.trim();
-    const planlagt = Number(planlagtBeloeb.value);
-    const faktisk = Number(faktiskBeloeb.value);
+    // Tilføjer måned til tidligere gemte kategorier
 
-    if (navn === "" || planlagt < 0 || faktisk < 0) {
-        alert("Udfyld kategorinavn og gyldige beløb.");
-        return;
+    for (const kategori of budgetKategorier) {
+
+        if (!kategori.maaned) {
+            kategori.maaned = budgetMaaned.value;
+        }
     }
-
-    const kategori = {
-        id: Date.now(),
-        type: type,
-        navn: navn,
-        planlagtBeloeb: planlagt,
-        faktiskBeloeb: faktisk
-    };
-
-    budgetKategorier.push(kategori);
 
     localStorage.setItem(
         "budgetKategorier",
         JSON.stringify(budgetKategorier)
     );
 
-    renderKategorier();
 
-    kategoriNavn.value = "";
-    planlagtBeloeb.value = "";
-    faktiskBeloeb.value = "";
-});
+    // 11.3 Synkroniserer en budgetkategori med transaktionerne
 
-// Viser kategorierne, når siden åbnes
-renderKategorier();
+    function synkroniserKategoriTransaktion(kategori) {
 
-// 11.1 Finder HTML-elementerne
+        // Finder en eksisterende transaktion til kategorien
+        const eksisterendeTransaktion = transaktioner.find(function (transaktion) {
+            return transaktion.kategoriId === kategori.id;
+        });
 
-const planlagtInput = document.getElementById("planlagtBeloeb");
-const faktiskInput = document.getElementById("faktiskBeloeb");
-const forskelOutput = document.getElementById("raadighedsForskel");
+        // Hvis det faktiske beløb er større end 0
+        if (kategori.faktiskBeloeb > 0) {
 
+            // Opdaterer transaktionen, hvis den allerede findes
+            if (eksisterendeTransaktion) {
 
-// 11.2 Beregner forskellen mellem planlagt og faktisk beløb
+                eksisterendeTransaktion.beloeb = kategori.faktiskBeloeb;
+                eksisterendeTransaktion.type = kategori.type;
+                eksisterendeTransaktion.kategori = kategori.navn;
 
-if (planlagtInput && faktiskInput && forskelOutput) {
+            } else {
 
-    // Henter gemte beløb fra localStorage
-    planlagtInput.value =
-        localStorage.getItem("planlagtBeloeb") || "";
+                // Opretter en ny transaktion
+                transaktioner.push({
+                    id: Date.now(),
+                    kategoriId: kategori.id,
+                    beloeb: kategori.faktiskBeloeb,
+                    type: kategori.type,
+                    kategori: kategori.navn
+                });
+            }
 
-    faktiskInput.value =
-        localStorage.getItem("faktiskBeloeb") || "";
+        } else if (eksisterendeTransaktion) {
 
-    function renderRaadighed() {
+            // Fjerner transaktionen, hvis beløbet er 0
+            transaktioner = transaktioner.filter(function (transaktion) {
+                return transaktion.kategoriId !== kategori.id;
+            });
+        }
 
-        let planlagt = Number(planlagtInput.value);
-        let faktisk = Number(faktiskInput.value);
+        // Gemmer transaktionerne
+        localStorage.setItem(
+            "transaktioner",
+            JSON.stringify(transaktioner)
+        );
 
-        let forskel = planlagt - faktisk;
-
-        forskelOutput.textContent =
-            forskel.toLocaleString("da-DK");
-
-        // Gemmer beløbene i browseren
-        localStorage.setItem("planlagtBeloeb", planlagtInput.value);
-        localStorage.setItem("faktiskBeloeb", faktiskInput.value);
+        // Opdaterer budget og diagram
+        renderBudget();
+        renderTransaktioner();
+        renderUdgiftsdiagram();
     }
 
-    // Opdaterer resultatet, når beløbene ændres
-    planlagtInput.addEventListener("input", renderRaadighed);
-    faktiskInput.addEventListener("input", renderRaadighed);
+    // 11.3 Finder kategorier for den valgte måned
 
-    renderRaadighed();
+    function maanedensKategorier() {
+
+        return budgetKategorier.filter(function (kategori) {
+
+            return kategori.maaned === budgetMaaned.value;
+        });
+    }
+
+
+    // 11.4 Viser kategorierne i tabellen
+
+    function renderKategorier() {
+
+        kategoriListe.innerHTML = "";
+
+        let kategorier = maanedensKategorier();
+
+        for (const kategori of kategorier) {
+
+            let raekke = document.createElement("tr");
+
+            // Kategoriens navn
+
+            let navn = document.createElement("td");
+
+            let navnContainer = document.createElement("div");
+            navnContainer.className = "kategori-navn";
+
+            let navnTekst = document.createElement("span");
+            navnTekst.textContent = kategori.navn;
+
+
+            // Opretter en sletknap
+
+            let sletKnap = document.createElement("button");
+
+            sletKnap.type = "button";
+            sletKnap.className = "slet-kategori";
+            sletKnap.textContent = "×";
+            sletKnap.title = "Slet " + kategori.navn;
+
+            sletKnap.setAttribute(
+                "aria-label",
+                "Slet " + kategori.navn
+            );
+
+            sletKnap.addEventListener("click", function () {
+
+                sletKategori(kategori.id);
+            });
+
+            // Samler kategorinavn og sletknap
+
+            navnContainer.appendChild(navnTekst);
+            navnContainer.appendChild(sletKnap);
+
+            navn.appendChild(navnContainer);
+
+
+            // Planlagt beløb
+
+            let planlagt = document.createElement("td");
+
+            planlagt.textContent =
+                kategori.planlagtBeloeb.toLocaleString("da-DK") + " kr.";
+
+
+            // Faktisk beløb
+
+            let faktisk = document.createElement("td");
+
+            faktisk.textContent =
+                kategori.faktiskBeloeb.toLocaleString("da-DK") + " kr.";
+
+
+            // Rød tekst hvis en udgift overstiger budgettet
+
+            if (
+                kategori.type === "udgift" &&
+                kategori.faktiskBeloeb > kategori.planlagtBeloeb
+            ) {
+                faktisk.classList.add("over-budget");
+            }
+
+
+            // Tilføjer de tre kolonner til rækken
+
+            raekke.appendChild(navn);
+            raekke.appendChild(planlagt);
+            raekke.appendChild(faktisk);
+
+            kategoriListe.appendChild(raekke);
+        }
+
+        renderBudgetkort();
+    }
+
+
+    // 11.5 Beregner budgetkortene
+
+    function renderBudgetkort() {
+
+        let planlagteIndtaegter = 0;
+        let faktiskeIndtaegter = 0;
+
+        let planlagteUdgifter = 0;
+        let faktiskeUdgifter = 0;
+
+        // Gennemgår månedens kategorier
+
+        for (const kategori of maanedensKategorier()) {
+
+            if (kategori.type === "indtægt") {
+
+                planlagteIndtaegter += kategori.planlagtBeloeb;
+                faktiskeIndtaegter += kategori.faktiskBeloeb;
+
+            } else if (kategori.type === "udgift") {
+
+                planlagteUdgifter += kategori.planlagtBeloeb;
+                faktiskeUdgifter += kategori.faktiskBeloeb;
+            }
+        }
+
+        // Beregner rådighedsbeløbene
+
+        let planlagtRaadighed =
+            planlagteIndtaegter - planlagteUdgifter;
+
+        let faktiskRaadighed =
+            faktiskeIndtaegter - faktiskeUdgifter;
+
+
+        // Opdaterer de fire budgetkort
+
+        document.getElementById("samletIndtaegt").textContent =
+            faktiskeIndtaegter.toLocaleString("da-DK");
+
+        document.getElementById("samletUdgift").textContent =
+            faktiskeUdgifter.toLocaleString("da-DK");
+
+        document.getElementById("planlagtRaadighed").textContent =
+            planlagtRaadighed.toLocaleString("da-DK");
+
+        document.getElementById("faktiskRaadighed").textContent =
+            faktiskRaadighed.toLocaleString("da-DK");
+    }
+
+
+    // 11.6 Tilføjer en ny kategori
+
+    tilfoejKategoriKnap.addEventListener("click", function () {
+
+        let type = kategoriType.value;
+        let navn = kategoriNavn.value.trim();
+
+        let planlagt = Number(planlagtBeloeb.value);
+        let faktisk = Number(faktiskBeloeb.value);
+
+        // Kontrollerer brugerens oplysninger
+
+        if (
+            navn === "" ||
+            !budgetMaaned.value ||
+            !Number.isFinite(planlagt) ||
+            !Number.isFinite(faktisk) ||
+            !planlagtBeloeb.checkValidity() ||
+            !faktiskBeloeb.checkValidity() ||
+            planlagt < 0 ||
+            faktisk < 0
+        ) {
+
+            alert("Udfyld kategorinavn og gyldige beløb.");
+            return;
+        }
+
+        // Opretter et objekt med kategoriens oplysninger
+
+        let kategori = {
+
+            id: Date.now(),
+            type: type,
+            navn: navn,
+            planlagtBeloeb: planlagt,
+            faktiskBeloeb: faktisk,
+            maaned: budgetMaaned.value
+        };
+
+        // Tilføjer kategorien til arrayet
+
+        budgetKategorier.push(kategori);
+
+        // Gemmer kategorierne i browseren
+
+        localStorage.setItem(
+            "budgetKategorier",
+            JSON.stringify(budgetKategorier)
+        );
+
+        renderKategorier();
+
+        // Nulstiller inputfelterne
+
+        kategoriNavn.value = "";
+        planlagtBeloeb.value = "";
+        faktiskBeloeb.value = "";
+    });
+
+
+    // 11.7 Sletter en kategori
+
+    function sletKategori(id) {
+
+        // Spørger brugeren inden sletning
+
+        if (!confirm("Vil du slette denne kategori?")) {
+            return;
+        }
+
+        // Beholder alle andre kategorier
+
+        budgetKategorier = budgetKategorier.filter(function (kategori) {
+
+            return kategori.id !== id;
+        });
+
+        // Gemmer den opdaterede liste
+
+        localStorage.setItem(
+            "budgetKategorier",
+            JSON.stringify(budgetKategorier)
+        );
+
+        // Opdaterer tabellen og budgetkortene
+
+        renderKategorier();
+    }
+
+
+    // 11.8 Opdaterer budgettet ved skift af måned
+
+    budgetMaaned.addEventListener("change", function () {
+
+        renderKategorier();
+    });
+
+
+    // 11.9 Viser budgettet ved sidens start
+
+    renderKategorier();
 }
-
 
 // 12. DEL REGNINGEN
 
@@ -1219,4 +1512,421 @@ if (document.querySelector(".delregning")) {
 
     renderKontakter();
     renderRegninger();
+}
+
+// 13. MÅNEDSOVERSIGT
+
+if (document.querySelector(".maanedsoversigt")) {
+
+    // 13.1 Finder HTML-elementerne
+
+    const oversigtMaaned = document.getElementById("oversigtMaaned");
+    const maanedsdiagram = document.getElementById("maanedsdiagram");
+    const maanedSamletUdgift = document.getElementById("maanedSamletUdgift");
+    const maanedDiagramKategorier = document.getElementById("maanedDiagramKategorier");
+    const budgetSammenligning = document.getElementById("budgetSammenligning");
+
+
+    // 13.2 Finder den aktuelle måned
+
+    let dato = new Date();
+
+    let aar = dato.getFullYear();
+    let maaned = String(dato.getMonth() + 1).padStart(2, "0");
+
+    oversigtMaaned.value = aar + "-" + maaned;
+
+
+    // 13.3 Diagrammets farver
+
+    let farver = [
+        "#879b83",
+        "#243628",
+        "#bca683",
+        "#d8dfd3",
+        "#a8735b",
+        "#60776f",
+        "#d5c29d",
+        "#78654e",
+        "#a4ad79",
+        "#a88e99"
+    ];
+
+    let maanedsChart = null;
+
+
+    // 13.4 Henter månedens udgifter fra Mit budget
+
+   // 13.4 Henter og samler månedens udgifter fra Mit budget
+
+function hentMaanedensUdgifter() {
+
+    let kategorier =
+        JSON.parse(localStorage.getItem("budgetKategorier")) || [];
+
+    // Filtrerer efter den valgte måned og udgifter
+
+    let udgifter = kategorier.filter(function (kategori) {
+
+        return kategori.maaned === oversigtMaaned.value &&
+               kategori.type === "udgift";
+    });
+
+
+    // Samler kategorier med samme navn
+
+    let samledeKategorier = [];
+
+
+    for (const kategori of udgifter) {
+
+        // Undersøger, om kategorien allerede findes
+
+        let eksisterendeKategori = samledeKategorier.find(
+            function (element) {
+
+                return element.navn === kategori.navn;
+            }
+        );
+
+
+        if (eksisterendeKategori) {
+
+            // Lægger beløbene sammen
+
+            eksisterendeKategori.planlagtBeloeb +=
+                Number(kategori.planlagtBeloeb);
+
+            eksisterendeKategori.faktiskBeloeb +=
+                Number(kategori.faktiskBeloeb);
+
+        } else {
+
+            // Opretter kategorien, hvis den ikke findes
+
+            samledeKategorier.push({
+
+                navn: kategori.navn,
+                planlagtBeloeb: Number(kategori.planlagtBeloeb),
+                faktiskBeloeb: Number(kategori.faktiskBeloeb)
+
+            });
+        }
+    }
+
+    return samledeKategorier;
+}
+
+    // 13.5 Formaterer beløb
+
+    function formaterMaanedsBeloeb(beloeb) {
+
+        return beloeb.toLocaleString("da-DK") + " kr.";
+    }
+
+
+    // 13.6 Viser udgiftsfordelingen
+
+    function renderMaanedsdiagram() {
+
+        let udgifter = hentMaanedensUdgifter();
+
+        // Medregner kun faktiske udgifter over 0 kr.
+
+        let diagramUdgifter = udgifter.filter(function (kategori) {
+
+            return kategori.faktiskBeloeb > 0;
+        });
+
+        let samletUdgift = 0;
+
+        for (const kategori of diagramUdgifter) {
+
+            samletUdgift += Number(kategori.faktiskBeloeb);
+        }
+
+        // Viser det samlede beløb i diagrammets midte
+
+        maanedSamletUdgift.textContent =
+            formaterMaanedsBeloeb(samletUdgift);
+
+
+        // Fjerner det tidligere diagram
+
+        if (maanedsChart) {
+
+            maanedsChart.destroy();
+            maanedsChart = null;
+        }
+
+        maanedDiagramKategorier.innerHTML = "";
+
+
+        // Hvis måneden ikke indeholder udgifter
+
+        if (diagramUdgifter.length === 0) {
+
+            maanedDiagramKategorier.textContent =
+                "Du har endnu ingen faktiske udgifter i denne måned.";
+
+            return;
+        }
+
+
+        // Opretter arrays med navne, beløb og farver
+
+        let navne = diagramUdgifter.map(function (kategori) {
+
+            return kategori.navn;
+        });
+
+        let beloeb = diagramUdgifter.map(function (kategori) {
+
+            return Number(kategori.faktiskBeloeb);
+        });
+
+        let diagramFarver = diagramUdgifter.map(function (kategori, index) {
+
+            return farver[index % farver.length];
+        });
+
+
+        // Opretter doughnut-diagrammet
+
+        if (typeof Chart !== "undefined") {
+
+            maanedsChart = new Chart(maanedsdiagram, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: navne,
+
+                    datasets: [{
+
+                        data: beloeb,
+                        backgroundColor: diagramFarver,
+                        borderColor: "#ffffff",
+                        borderWidth: 2
+
+                    }]
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "70%",
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+
+                            callbacks: {
+
+                                label: function (context) {
+
+                                    return context.label + ": " +
+                                        formaterMaanedsBeloeb(context.raw);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // Opretter kategorioversigten under diagrammet
+
+        for (let i = 0; i < diagramUdgifter.length; i++) {
+
+            let kategori = diagramUdgifter[i];
+
+            let procent = Math.round(
+                kategori.faktiskBeloeb / samletUdgift * 100
+            );
+
+            let raekke = document.createElement("div");
+            raekke.className = "diagram-raekke";
+
+
+            // Kategoriens farve
+
+            let farve = document.createElement("span");
+            farve.className = "kategori-farve";
+            farve.style.backgroundColor = diagramFarver[i];
+
+
+            // Kategoriens navn
+
+            let navn = document.createElement("span");
+            navn.textContent = kategori.navn;
+
+
+            // Kategoriens beløb og procent
+
+            let kategoriBeloeb = document.createElement("span");
+            kategoriBeloeb.className = "kategori-beloeb";
+
+            kategoriBeloeb.textContent =
+                formaterMaanedsBeloeb(Number(kategori.faktiskBeloeb)) +
+                " (" + procent + "%)";
+
+
+            // Samler rækken
+
+            raekke.appendChild(farve);
+            raekke.appendChild(navn);
+            raekke.appendChild(kategoriBeloeb);
+
+            maanedDiagramKategorier.appendChild(raekke);
+        }
+    }
+
+
+    // 13.7 Sammenligner planlagte og faktiske udgifter
+
+    function renderBudgetSammenligning() {
+
+        let udgifter = hentMaanedensUdgifter();
+
+        budgetSammenligning.innerHTML = "";
+
+
+        // Hvis der ikke er registreret udgifter
+
+        if (udgifter.length === 0) {
+
+            budgetSammenligning.textContent =
+                "Du har endnu ingen udgiftskategorier i denne måned.";
+
+            return;
+        }
+
+
+        // Gennemgår månedens udgifter
+
+        for (const kategori of udgifter) {
+
+            let planlagt = Number(kategori.planlagtBeloeb);
+            let faktisk = Number(kategori.faktiskBeloeb);
+
+            let forskel = faktisk - planlagt;
+
+            let procent = 0;
+
+
+            // Beregner hvor meget af budgettet der er brugt
+
+            if (planlagt > 0) {
+
+                procent = faktisk / planlagt * 100;
+
+            } else if (faktisk > 0) {
+
+                procent = 100;
+            }
+
+
+            // Opretter kategoriens container
+
+            let container = document.createElement("div");
+            container.className = "sammenligning-kategori";
+
+
+            // Opretter rækken med navn og beløb
+
+            let info = document.createElement("div");
+            info.className = "sammenligning-info";
+
+
+            let navn = document.createElement("span");
+            navn.className = "sammenligning-navn";
+            navn.textContent = kategori.navn;
+
+
+            let beloeb = document.createElement("span");
+            beloeb.className = "sammenligning-beloeb";
+
+            beloeb.textContent =
+                faktisk.toLocaleString("da-DK") + " / " +
+                planlagt.toLocaleString("da-DK") + " kr.";
+
+
+            info.appendChild(navn);
+            info.appendChild(beloeb);
+
+
+            // Opretter budgetbjælken
+
+            let bjaelke = document.createElement("div");
+            bjaelke.className = "budgetbjaelke";
+
+
+            let fyld = document.createElement("div");
+            fyld.className = "budgetbjaelke-fyld";
+
+            fyld.style.width = Math.min(procent, 100) + "%";
+
+
+            // Gør bjælken rød ved overskredet budget
+
+            if (faktisk > planlagt) {
+
+                fyld.classList.add("overskredet");
+            }
+
+
+            bjaelke.appendChild(fyld);
+
+            container.appendChild(info);
+            container.appendChild(bjaelke);
+
+
+            // Viser en advarsel ved overskredet budget
+
+            if (faktisk > planlagt) {
+
+                let advarsel = document.createElement("p");
+                advarsel.className = "budget-advarsel";
+
+                advarsel.textContent =
+                    "Budget overskredet med " +
+                    formaterMaanedsBeloeb(forskel);
+
+                container.appendChild(advarsel);
+            }
+
+
+            budgetSammenligning.appendChild(container);
+        }
+    }
+
+
+    // 13.8 Opdaterer hele månedsoversigten
+
+    function renderMaanedsoversigt() {
+
+        renderMaanedsdiagram();
+        renderBudgetSammenligning();
+    }
+
+
+    // 13.9 Opdaterer ved skift af måned
+
+    oversigtMaaned.addEventListener("change", function () {
+
+        renderMaanedsoversigt();
+    });
+
+
+    // 13.10 Viser månedsoversigten ved sidens start
+
+    renderMaanedsoversigt();
 }

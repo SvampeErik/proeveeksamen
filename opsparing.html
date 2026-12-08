@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
      <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ØkonomiKompasset</title>
+    <title>Opsparing | ØkonomiKompasset</title>
 
     <!-- Logo i browserfanen -->
     <link rel="icon" href="Okonomi-logo.png" type="image/png">
@@ -14,15 +14,18 @@
     
 </head>
 <body>
-      <!-- 1. NAVIGATIONSBAR -->
+<!-- 1. NAVIGATIONSBAR -->
 
-    <header class="navbar">
+<header class="navbar">
 
     <a href="forside.html" class="logo-link">
+
         <div id="icon">
             <img src="Okonomi-logo.png" alt="ØkonomiKompasset logo">
         </div>
+
         <span>ØkonomiKompasset</span>
+
     </a>
 
     <nav>
@@ -35,112 +38,131 @@
 
 </header>
 
- <!--  4.3 OPSPARING -->
+   <!-- 2. SIDENS HOVEDINDHOLD -->
 
-                <aside class="savings">
+<main class="dashboard opsparing">
 
-                    <h2>Opsparing</h2>
+    <div class="main-content">
 
-                    <!-- Viser opsparet beløb og opsparingsmål -->
-                    <p id="opsparingStatus">0 kr. sparet op</p>
+        <!-- 2.1 Sidens overskrift -->
 
-                    <!-- PROGRESSBAR -->
-                    <div class="progress-container">
-                        <div class="progress-bar"></div>
-                    </div>
-
-                    <!-- Viser procent af opsparingsmålet -->
-                    <p id="progress-text"></p>
-
-                    <!-- Viser eventuelt tid til målet -->
-                    <p id="maaneder-text"></p>
+        <h1>Min opsparing</h1>
 
 
-                    <!-- OPSPARINGSMÅL -->
-                    <h3>Mit opsparingsmål</h3>
+        <!-- 2.2 Samlet opsparing -->
+
+        <section class="samlet-opsparing">
+
+            <h3>Samlet opsparing</h3>
+
+            <p>
+                <span id="samletOpsparing">0</span> kr.
+            </p>
+
+        </section>
+
+
+        <!-- 2.3 Individuelle opsparingsmål -->
+
+        <div class="opsparingsmaal-container">
+
+            <!-- Eksisterende opsparingsmål indsættes gennem JavaScript -->
+
+            <div id="opsparingsmaalListe"></div>
+
+
+            <!-- OPRET NYT OPSPARINGSMÅL -->
+
+            <section class="nyt-opsparingsmaal">
+
+                <h2>Opret nyt opsparingsmål</h2>
+
+                <div class="opsparing-felt">
+
+                    <label for="maalNavn">Navn</label>
 
                     <input
-                        type="number"
-                        id="opsparingsmaal"
-                        placeholder="Indtast opsparingsmål"
-                        min="1"
+                        type="text"
+                        id="maalNavn"
+                        placeholder="Fx ferie"
                     >
 
-                    <button id="gemMaal" type="button">
-                        Gem mål
-                    </button>
+                </div>
 
 
-                    <!-- ADMINISTRER OPSPARING -->
-                    <h3>Administrer opsparing</h3>
+                <div class="opsparing-felt">
+
+                    <label for="maalBeloeb">Målbeløb</label>
 
                     <input
                         type="number"
-                        id="opsparingBeloeb"
-                        placeholder="Indtast beløb"
+                        id="maalBeloeb"
+                        placeholder="0 kr."
                         min="0.01"
                         step="0.01"
                     >
 
-                    <button id="tilfoejOpsparing" type="button">
-                        Indsæt penge
-                    </button>
-
-                    <button id="haevOpsparing" type="button">
-                        Hæv penge
-                    </button>
-
-                </aside>
+                </div>
 
 
+                <button type="button" id="opretOpsparingsmaal">
 
-     <!-- 5. FOOTER: FIRMAOPLYSNINGER -->
+                    Opret opsparingsmål
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- 3. FOOTER -->
 
     <footer class="footer">
 
         <div class="footer-container">
 
-            <!-- OM VIRKSOMHEDEN -->
+            <!-- Om virksomheden -->
+
             <div class="footer-info">
-
-                <h3>BudgetBaddie</h3>
+                <h3>ØkonomiKompasset</h3>
                 <p>Din økonomi. Dit overblik. Dine mål.</p>
-
             </div>
 
+            <!-- Kontaktoplysninger -->
 
-            <!-- KONTAKT -->
             <div class="footer-kontakt">
-
                 <h3>Kontakt</h3>
-                <p>Email: kontakt@budgetbaddie.dk</p>
+                <p>Email: kontakt@OkonomiKompasset.dk</p>
                 <p>Telefon: 12 34 56 78</p>
-
             </div>
 
+            <!-- Firmaoplysninger -->
 
-            <!-- FIRMAOPLYSNINGER -->
             <div class="footer-firma">
-
                 <h3>Firmaoplysninger</h3>
-                <p>BudgetBaddie ApS</p>
+                <p>ØkonomiKompasset ApS</p>
                 <p>CVR: 00 00 00 00</p>
-                <p>Adresse: Budgetvej 10, 1000 København K</p>
-
+                <p>Adresse: Økonomivej 10, 1000 København</p>
             </div>
 
         </div>
 
+        <!-- Copyright -->
 
-        <!-- COPYRIGHT OG PROJEKTOPLYSNINGER -->
         <div class="footer-bottom">
-
-            <p>2026 BudgetBaddie. Alle rettigheder forbeholdes.</p>
-            <p>Fiktiv virksomhed – studieprojekt</p>
-
+            <p>2026 ØkonomiKompasset. Alle rettigheder forbeholdes.</p>
+            <p>Fiktiv virksomhed – Eksamensprojekt</p>
         </div>
 
     </footer>
+
+    <!-- 4. JAVASCRIPT -->
+
+<script src="Kode.js"></script>
 
 </body>
 </html>
