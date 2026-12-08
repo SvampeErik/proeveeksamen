@@ -43,125 +43,161 @@
 </header>
 
  <!-- 3. BUDGETOVERSIGT -->
-  <main class="dashboard overblik">
+<!-- 2. SIDENS HOVEDINDHOLD -->
 
-        <div class="main-content">
+<main class="dashboard mitbudget">
 
-            <section class="budgetoversigt">
+    <div class="main-content">
 
-                <div class="budget-container">
+        <!-- 2.1 Månedsvælger -->
 
-                    <!-- Samlede indtægter -->
+        <section class="maanedsvaelger">
 
-                    <div class="budget-kort">
+            <input type="month" id="budgetMaaned">
 
-                        <h3>Indtægter</h3>
+        </section>
 
-                        <p>
-                            <span id="samletIndtaegt">0</span> kr.
-                        </p>
+
+        <!-- 2.2 Budgetoversigt -->
+
+        <section class="budgetoversigt">
+
+            <div class="budget-container">
+
+                <div class="budget-kort">
+                    <h3>Indtægter</h3>
+                    <p><span id="samletIndtaegt">0</span> kr.</p>
+                </div>
+
+                <div class="budget-kort">
+                    <h3>Udgifter</h3>
+                    <p><span id="samletUdgift">0</span> kr.</p>
+                </div>
+
+                <div class="budget-kort">
+                    <h3>Planlagt rådighed</h3>
+                    <p><span id="planlagtRaadighed">0</span> kr.</p>
+                </div>
+
+                <div class="budget-kort">
+                    <h3>Faktisk rådighed</h3>
+                    <p><span id="faktiskRaadighed">0</span> kr.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 2.3 Kategorier og tilføjelse af kategorier -->
+
+        <div class="mitbudget-container">
+
+            <!-- Mine kategorier -->
+
+            <section class="mine-kategorier">
+
+                <h2>Mine kategorier</h2>
+
+                <table class="kategori-tabel">
+
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Planlagt</th>
+                            <th>Faktisk</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Kategorier indsættes gennem JavaScript -->
+
+                    <tbody id="kategoriListe">
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- Tilføj egen kategori -->
+
+            <section class="ny-kategori">
+
+                <h2>Tilføj egen kategori</h2>
+
+                <!-- Valg af indtægt eller udgift -->
+
+                <div class="kategori-felt">
+
+                    <label for="kategoriType">Type</label>
+
+                    <select id="kategoriType">
+                        <option value="udgift">Udgift</option>
+                        <option value="indtægt">Indtægt</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Kategoriens navn -->
+
+                <div class="kategori-felt">
+
+                    <label for="kategoriNavn">Kategori</label>
+
+                    <input type="text"
+                           id="kategoriNavn"
+                           placeholder="Fx fitness">
+
+                </div>
+
+
+                <!-- Planlagt og faktisk beløb -->
+
+                <div class="kategori-beloeb-container">
+
+                    <div class="kategori-felt">
+
+                        <label for="planlagtBeloeb">
+                            Planlagt beløb
+                        </label>
+
+                        <input type="number"
+                               id="planlagtBeloeb"
+                               placeholder="0 kr."
+                               min="0"
+                               step="0.01">
 
                     </div>
 
+                    <div class="kategori-felt">
 
-                    <!-- Samlede udgifter -->
+                        <label for="faktiskBeloeb">
+                            Faktisk beløb
+                        </label>
 
-                    <div class="budget-kort">
-
-                        <h3>Udgifter</h3>
-
-                        <p>
-                            <span id="samletUdgift">0</span> kr.
-                        </p>
+                        <input type="number"
+                               id="faktiskBeloeb"
+                               placeholder="0 kr."
+                               min="0"
+                               step="0.01">
 
                     </div>
 
-
-     <!-- RÅDIGHEDSBELØB -->
-
-<section class="raadighedsoversigt">
-
-    <div class="raadighed-container">
-
-        <!-- Planlagt beløb -->
-
-        <div class="budget-kort">
-
-            <h3>Planlagt rårdighed</h3>
-
-            <input
-                type="number"
-                id="planlagtBeloeb"
-                placeholder="Indtast beløb"
-            >
-
-        </div>
+                </div>
 
 
-        <!-- Faktisk beløb -->
+                <!-- Knap til at gemme kategorien -->
 
-        <div class="budget-kort">
+                <button type="button" id="tilfoejKategori">
+                    Tilføj kategori
+                </button>
 
-            <h3>Faktisk rårdighed</h3>
-
-            <input
-                type="number"
-                id="faktiskBeloeb"
-                placeholder="Indtast beløb"
-            >
+            </section>
 
         </div>
 
     </div>
-
-</section>
-                
-        <!-- 4.1 NY POSTERING -->
-
-        <section class="beregner">
-
-                <h4>Ny postering</h2>
-
-                    <!-- INDTÆGTER -->
-            <section class="indtaegter">
-
-                    <h5>Indtægter</h3>
-
-            <!-- Input og kategori på samme række -->
-                    <div class="input-row">
-
-                         <input
-                                type="number"
-                                id="indtaegt"
-                                placeholder="Indtast indtægt"
-                                min="0.01"
-                                step="0.01">
-
-                         <select id="indtaegtKategori">
-                                <option value="SU">SU</option>
-                                <option value="Løn">Løn</option>
-                                <option value="Andet">Andet</option>
-                        </select>
-
-                     </div>
-
-                    <button id="tilfoejIndtaegt" type="button">
-                            Tilføj indtægt
-                    </button>
-
-                </section>
-
-                     <!-- 4.2 MINE POSTERINGER -->
-
-                <section class="posteringer">
-
-                    <h4>Mine posteringer</h2>
-
-                    <!-- JavaScript indsætter transaktionerne i listen -->
-                    <ul id="transaktionListe"></ul>
-
-                </section>
- </div>
 
 </main>
 

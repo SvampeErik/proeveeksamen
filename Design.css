@@ -904,3 +904,18 @@ button:hover {
         gap: 15px;
     }
 }
+
+/* 15. MIT BUDGET */
+
+/* 15.1 Sidens layout */
+
+.mitbudget {
+    padding: 30px 40px;
+}
+
+.mitbudget-container {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
