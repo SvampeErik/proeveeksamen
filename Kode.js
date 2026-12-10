@@ -42,11 +42,12 @@ const progressBar = document.querySelector(".progress-bar");
 const progressText = document.getElementById("progress-text");
 const opsparingStatus = document.getElementById("opsparingStatus");
 
-// Login o popup
+// Login o popup 
+/*
 const loginKnap = document.getElementById("loginKnap");
 const loginPopup = document.getElementById("loginPopup");
 const lukPopup = document.getElementById("lukPopup");
-
+*/
 
 // 3. FUNKTIONER TIL BUDGETTET
 
@@ -2524,26 +2525,35 @@ function renderOpsparingsoverblik() {
 renderOpsparingsoverblik();
 
 
-/* // 16. Login 
+// 16. Login
 
-// Finder login-knappen og popupen
-const loginKnap = document.getElementById("loginKnap");
-const loginPopup = document.getElementById("loginPopup");
-const lukPopup = document.getElementById("lukPopup");
+// Finder alle login-elementer på siden
+const loginKnapper = document.querySelectorAll(".loginKnap");
+const loginPopups = document.querySelectorAll(".loginPopup");
+const lukPopupKnapper = document.querySelectorAll(".lukPopup");
 
-// Åbner popupen, når man trykker på login
-loginKnap.addEventListener("click", function() {
-    loginPopup.style.display = "block";
+// Åbner popupen
+loginKnapper.forEach(function(knap) {
+    knap.addEventListener("click", function() {
+        loginPopups.forEach(function(popup) {
+            popup.style.display = "block";
+        });
+    });
 });
 
-// Lukker popupen, når man trykker på krydset
-lukPopup.addEventListener("click", function() {
-    loginPopup.style.display = "none";
+// Lukker popupen
+lukPopupKnapper.forEach(function(knap) {
+    knap.addEventListener("click", function() {
+        const popup = knap.closest(".loginPopup");
+        popup.style.display = "none";
+    });
 });
 
-// Lukker popupen, hvis man klikker uden for formularen
+// Lukker ved klik udenfor
 window.addEventListener("click", function(event) {
-    if (event.target === loginPopup) {
-        loginPopup.style.display = "none";
-    }
-}); */
+    loginPopups.forEach(function(popup) {
+        if (event.target === popup) {
+            popup.style.display = "none";
+        }
+    });
+});

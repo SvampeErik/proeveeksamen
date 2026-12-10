@@ -1563,12 +1563,11 @@ button:hover {
     color: #812e2e;
     text-decoration: underline;
 }
-
-/* Login popup*/
-/* .popup {
+/* Login popup */
+.loginPopup {
     display: none;
     position: fixed;
-    z-index: 1000;
+    z-index: 10000;
     left: 0;
     top: 0;
     width: 100%;
@@ -1598,4 +1597,4 @@ button:hover {
     top: 10px;
     font-size: 28px;
     cursor: pointer;
-} */
+}

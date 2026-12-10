@@ -39,6 +39,7 @@
         <a href="maanedsoversigt.html">Månedsoversigt</a>
         <a href="opsparing.html">Opsparing</a>
         <a href="delregning.html">Del regningen</a>
+        <a class="loginKnap">Login</a>
     </nav>
 
 </header>
@@ -274,23 +275,27 @@
 
     </footer>
 
-    <div id="loginPopup" class="popup">
+    <!-- Login popup -->
+<div class="loginPopup">
+
     <div class="popupIndhold">
 
-<span id="lukPopup" class="lukPopup">×</span>
+        <span class="lukPopup">×</span>
+
         <h2>Log ind</h2>
 
-        <form id="loginForm">
-            <label for="loginBrugernavn">Brugernavn</label>
-            <input type="text" id="loginBrugernavn" required>
+        <form>
+            <label>Brugernavn</label>
+            <input type="text" required>
 
-            <label for="loginKodeord">Kodeord</label>
-            <input type="password" id="loginKodeord" required>
+            <label>Kodeord</label>
+            <input type="password" required>
 
             <button type="submit">Log ind</button>
         </form>
+
     </div>
-    
+
 </div>
 </body>
 </html>
