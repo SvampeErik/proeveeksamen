@@ -201,35 +201,12 @@ p {
     color: #243728;
 }
 
-/* 6. DE TRE NEDERSTE BOKSE */
-/* Ny postering, Mine posteringer og Opsparing */
-.bottom-section {
-    display: grid;
-    grid-template-columns: 1.3fr 1.3fr 0.8fr;
-    gap: 20px;
-    align-items: stretch;
-}
+/* 7. INPUTFELTER OG KATEGORIER */
 
-.beregner,
-.posteringer,
-.savings {
-    background-color: white;
-    border-radius: 25px;
-    padding: 25px;
-    min-width: 0;
-}
-
-.beregner h2,
-.posteringer h2,
-.savings h2 {
-    margin-top: 0;
-}
-
-/* 7. INPUTFELTER OG KNAPPER */
-/* FÃ¦lles design af inputfelter og kategorier */
 input,
 select {
-    background-color: #fbd5d5;
+    background-color: #f3f0e9;
+    color: #243728;
     border: none;
     border-radius: 12px;
     padding: 15px;
@@ -237,147 +214,23 @@ select {
     margin: 5px 5px 5px 0;
     max-width: 100%;
     box-sizing: border-box;
-    font-family: Blippo;
+    font-family: 'Inter', sans-serif;
 }
 
 input::placeholder {
-    font-family: Blippo;
+    font-family: 'Inter', sans-serif;
 }
 
-/* FÃ¦lles design af knapper */
-button {
-    background-color: #f6bcbc;
-    border: none;
-    border-radius: 12px;
-    padding: 15px 25px;
-    font-size: 16px;
-    cursor: pointer;
-    font-family: Blippo;
+/* Viser kategoritypen med forskellige farver */
+
+.kategori-indtaegt {
+    color: #405544;
+    font-weight: 600;
 }
 
-button:hover {
-    background-color: #edaaaa;
-}
-
-/* 8. NY POSTERING */
-/* Inputfelt og kategori pÃ¥ samme rÃ¦kke */
-.input-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.input-row input,
-.input-row select {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    margin: 0;
-}
-
-.indtaegter button,
-.udgifter button {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0;
-}
-
-.indtaegter,
-.udgifter {
-    margin-bottom: 20px;
-}
-
-/* 9. MINE POSTERINGER */
-/* Fjerner punkttegn fra listen */
-#transaktionListe {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-/* Placering af posteringer og Fjern-knapper */
-#transaktionListe li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid #fbd5d5;
-}
-
-/* 10. OPSPARING */
-.savings {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-}
-
-.savings h2 {
-    align-self: flex-start;
-    margin: 0 0 10px 0;
-}
-
-.savings p {
-    font-size: 16px;
-}
-
-/* 10.1 OpsparingssÃ¸jle */
-/* Baggrunden til progressbaren */
-.progress-container {
-    width: 35px;
-    height: 200px;
-    background-color: #ddd;
-    border-radius: 15px;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    margin: 0 auto;
-}
-
-/* Den farvede del, som vokser med opsparingen */
-.progress-bar {
-    width: 100%;
-    height: 0%;
-    background-color: #e596d5;
-    border-radius: 15px;
-    transition: height 0.3s ease;
-}
-
-/* Viser opsparet belÃ¸b og procent */
-#opsparingStatus,
-#progress-text {
-    text-align: center;
-    margin: 0;
-    font-size: 17px;
-}
-
-#progress-text {
-    font-weight: bold;
-    color: #a65e6a;
-}
-
-.savings input {
-    display: block;
-    width: 100%;
-    margin: 3px 0;
-    box-sizing: border-box;
-}
-
-.savings button {
-    display: block;
-    width: 100%;
-    margin: 3px 0;
-    box-sizing: border-box;
-}
-
-.savings h3 {
-    font-size: 18px;
-    margin: 10px 0 5px;
-    text-align: left;
-    width: 100%;
+.kategori-udgift {
+    color: #a34343;
+    font-weight: 600;
 }
 
 /* 11. FOOTER */
@@ -521,6 +374,49 @@ button:hover {
     margin-left: auto;
 }
 
+/* Opsparingsmål på Overblik */
+
+.overblik-opsparingsmaal {
+    padding: 18px 0;
+    border-bottom: 1px solid #d8dfd3;
+}
+
+.overblik-opsparingsmaal:last-child {
+    border-bottom: none;
+}
+
+.overblik-opsparingsmaal h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #243728;
+    margin: 0 0 10px;
+}
+
+.overblik-opsparingsmaal p {
+    font-size: 14px;
+    color: #657561;
+    margin: 6px 0;
+}
+
+/* Progressbar */
+
+.overblik-opsparing .opsparings-progress {
+    width: 100%;
+    height: 10px;
+    background-color: #d8dfd3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.overblik-opsparing .opsparings-progress-fyld {
+    height: 100%;
+    background-color: #879b83;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
 /* 13. RESPONSIVT DESIGN */
 /* Tilpasser hjemmesiden til mindre skÃ¦rme */
 @media (max-width: 900px) {
@@ -537,10 +433,6 @@ button:hover {
 
     .navbar nav a {
         font-size: 16px;
-    }
-
-    .bottom-section {
-        grid-template-columns: 1fr;
     }
 
     .budget-container {
@@ -992,14 +884,15 @@ button:hover {
     padding: 12px 0;
 }
 
-/* Fordeling af kolonnerne */
+/* Fordeling af de fire kolonner */
 
 .kategori-tabel th:first-child {
-    width: 60%;
+    width: 40%;
 }
 
 .kategori-tabel th:nth-child(2),
-.kategori-tabel th:nth-child(3) {
+.kategori-tabel th:nth-child(3),
+.kategori-tabel th:nth-child(4) {
     width: 20%;
 }
 
@@ -1492,33 +1385,6 @@ button:hover {
         grid-template-columns: 1fr;
     }
 
-}
-/* 17.9 Opsparingsmål på Overblik */
-
-.overblik-opsparingsmaal {
-    padding: 15px 0;
-    border-bottom: 1px solid #d8dfd3;
-}
-
-.overblik-opsparingsmaal:last-child {
-    border-bottom: none;
-}
-
-.overblik-opsparingsmaal h3 {
-    font-family: 'Inter', sans-serif;
-    font-size: 17px;
-    font-weight: 600;
-    margin: 0 0 8px;
-}
-
-.overblik-opsparingsmaal p {
-    font-size: 14px;
-    margin: 5px 0;
-    color: #657561;
-}
-
-.overblik-opsparingsmaal .opsparings-progress {
-    margin: 10px 0;
 }
 
 /* 17.8 Knapper til opsparingsmål */
