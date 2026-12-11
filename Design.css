@@ -1563,6 +1563,8 @@ button:hover {
     color: #812e2e;
     text-decoration: underline;
 }
+
+
 /* Login popup */
 .loginPopup {
     display: none;
@@ -1572,23 +1574,66 @@ button:hover {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.132);
+    background-color: rgba(36, 55, 40, 0.35);
 }
 
 .popupIndhold {
-    background-color: rgb(98, 197, 98);
+    background-color: #ffffff;
     margin: 10% auto;
     padding: 30px;
-    width: 300px;
+    width: 320px;
     border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Inter', sans-serif;
+    color: #243728;
     position: relative;
 }
 
-.popupIndhold input {
+/* 18.3 Overskrift */
+
+.popupIndhold h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #243728;
+    margin: 0 0 10px;
+}
+
+/* 18.5 Labels og inputfelter */
+
+.popupIndhold input[type="text"],
+.popupIndhold input[type="password"] {
     width: 100%;
-    padding: 10px;
-    margin: 8px 0 15px;
+    padding: 12px;
+    margin: 8px 0 18px;
     box-sizing: border-box;
+    background-color: #f3f0e9;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #243728;
+}
+
+/* 18.6 Loginknap */
+
+.popupIndhold button:not(.lukPopup) {
+    width: 100%;
+    padding: 13px;
+    background-color: #405544;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.popupIndhold button:not(.lukPopup):hover {
+    background-color: #243728;
 }
 
 .lukPopup {
@@ -1596,5 +1641,21 @@ button:hover {
     right: 15px;
     top: 10px;
     font-size: 28px;
+    color: #657561;
     cursor: pointer;
+}
+
+.lukPopup:hover {
+    color: #243728;
+}
+
+/* 18.8 Slogan nederst i loginboksen */
+
+.popupIndhold .loginSlogan {
+    border-top: 1px solid #d8dfd3;
+    padding-top: 18px;
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: #657561;
+    text-align: center;
 }
