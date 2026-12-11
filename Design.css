@@ -128,7 +128,7 @@ p {
     align-items: center;
 }
 
-/* Logo pÃ¥ forsiden */
+/* Logo på forsiden */
 .velkomst-logo {
     width: 300px;
     height: auto;
@@ -191,7 +191,7 @@ p {
     margin: 0;
 }
 
-/* BelÃ¸bene pÃ¥ budgetkortene */
+/* Beløbene på budgetkortene */
 #samletIndtaegt,
 #samletUdgift,
 #saldo,
@@ -201,7 +201,7 @@ p {
     color: #243728;
 }
 
-/* 7. INPUTFELTER OG KATEGORIER */
+/* 6. INPUTFELTER OG KATEGORIER */
 
 input,
 select {
@@ -233,7 +233,7 @@ input::placeholder {
     font-weight: 600;
 }
 
-/* 11. FOOTER */
+/* 7. FOOTER */
 .footer {
     background-color: #243728;
     color: white;
@@ -278,7 +278,7 @@ input::placeholder {
     font-size: 12px;
 }
 
-/* 12. OVERBLIK */
+/* 8. OVERBLIK */
 .overblik {
     padding: 30px 40px;
 }
@@ -417,8 +417,8 @@ input::placeholder {
     transition: width 0.3s ease;
 }
 
-/* 13. RESPONSIVT DESIGN */
-/* Tilpasser hjemmesiden til mindre skÃ¦rme */
+/* 9. RESPONSIVT DESIGN */
+/* Tilpasser hjemmesiden til mindre skærme */
 @media (max-width: 900px) {
     .navbar {
         flex-direction: column;
@@ -484,8 +484,8 @@ input::placeholder {
     }
 }
 
-/* 14. DEL REGNINGEN */
-/* 14.1 Sidens layout */
+/* 10. DEL REGNINGEN */
+/* 10.1 Sidens layout */
 .delregning {
     padding: 40px;
 }
@@ -518,7 +518,7 @@ input::placeholder {
     margin-bottom: 25px;
 }
 
-/* 14.2 Inputfelter og knapper */
+/* 10.2 Inputfelter og knapper */
 .regning-felt {
     display: flex;
     flex-direction: column;
@@ -547,16 +547,12 @@ input::placeholder {
     box-sizing: border-box;
 }
 
-/* NÃ¥r brugeren klikker pÃ¥ et inputfelt */
+/* Når brugeren klikker på et inputfelt */
 .delregning input[type="text"]:focus,
 .delregning input[type="number"]:focus,
 .delregning select:focus {
     outline: none;
     border-color: #879b83;
-}
-
-.delregning input::placeholder {
-    color: #879b83;
 }
 
 .delregning button {
@@ -591,7 +587,7 @@ input::placeholder {
     color: #879b83;
 }
 
-/* 14.3 Deltagere og kontakter */
+/* 10.3 Deltagere og kontakter */
 .deltager-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -626,7 +622,7 @@ input::placeholder {
     margin-bottom: 20px;
 }
 
-/* 14.4 Fordeling af regningen */
+/* 10.4 Fordeling af regningen */
 .regning-fordeling {
     display: flex;
     flex-direction: column;
@@ -652,7 +648,7 @@ input::placeholder {
     color: #243728;
 }
 
-/* Samlet tilgodehavende eller gÃ¦ld */
+/* Samlet tilgodehavende eller gæld */
 .regning-resultat {
     margin-top: auto;
     padding-top: 40px;
@@ -672,7 +668,7 @@ input::placeholder {
     margin: 0;
 }
 
-/* 14.5 Gemte regninger */
+/* 10.5 Gemte regninger */
 #regningsliste {
     display: flex;
     flex-direction: column;
@@ -721,13 +717,13 @@ input::placeholder {
     font-weight: 600;
 }
 
-/* GÃ¦ld */
+/* Gæld */
 .regning-gaeld {
     color: #a34343;
     font-weight: 600;
 }
 
-/* 14.6 Sletning af kontakter */
+/* 10.6 Sletning af kontakter */
 .kontakt-raekke {
     display: flex;
     align-items: center;
@@ -762,7 +758,7 @@ input::placeholder {
     }
 }
 
-/* 14.7 Responsivt design */
+/* 10.7 Responsivt design */
 @media (max-width: 900px) {
     .delregning {
         padding: 20px;
@@ -797,9 +793,9 @@ input::placeholder {
     }
 }
 
-/* 15. MIT BUDGET */
+/* 11. MIT BUDGET */
 
-/* 15.1 Sidens layout */
+/* 11.1 Sidens layout */
 
 .mitbudget {
     padding: 30px 40px;
@@ -812,7 +808,7 @@ input::placeholder {
     align-items: start;
 }
 
-/* 15.2 Mine kategorier og Tilføj egen kategori */
+/* 11.2 Mine kategorier og Tilføj egen kategori */
 
 .mine-kategorier,
 .ny-kategori {
@@ -830,7 +826,7 @@ input::placeholder {
     margin-bottom: 20px;
 }
 
-/* 15.3 Månedsvælger */
+/* 11.3 Månedsvælger */
 
 #budgetMaaned {
     background-color: transparent;
@@ -843,7 +839,7 @@ input::placeholder {
     cursor: pointer;
 }
 
-/* 15.4 Budgetkort */
+/* 11.4 Budgetkort */
 
 .mitbudget .budget-kort {
     text-align: left;
@@ -868,7 +864,7 @@ input::placeholder {
     font-weight: 700;
 }
 
-/* 15.5 Kategoritabel */
+/* 11.5 Kategoritabel */
 
 .kategori-tabel {
     width: 100%;
@@ -909,7 +905,7 @@ input::placeholder {
     color: #a34343;
 }
 
-/* 15.6 Inputfelter og knap */
+/* 11.6 Inputfelter og knap */
 
 /* Placering af labels og inputfelter */
 
@@ -984,7 +980,7 @@ input::placeholder {
     background-color: #243728;
 }
 
-/* 15.7 Sletning af kategorier */
+/* 11.7 Sletning af kategorier */
 
 .kategori-navn {
     display: flex;
@@ -1027,9 +1023,9 @@ input::placeholder {
     }
 }
 
-/* 16. MÅNEDSOVERSIGT */
+/* 12. MÅNEDSOVERSIGT */
 
-/* 16.1 Sidens layout */
+/* 12.1 Sidens layout */
 
 .maanedsoversigt {
     padding: 30px 40px;
@@ -1042,7 +1038,7 @@ input::placeholder {
     align-items: stretch;
 }
 
-/* 16.2 Udgiftsfordeling og sammenligning */
+/* 12.2 Udgiftsfordeling og sammenligning */
 
 .maaned-udgiftsfordeling,
 .maaned-sammenligning {
@@ -1061,7 +1057,7 @@ input::placeholder {
     margin-bottom: 20px;
 }
 
-/* 16.3 Månedsvælger */
+/* 12.3 Månedsvælger */
 
 #oversigtMaaned {
     background-color: transparent;
@@ -1074,7 +1070,7 @@ input::placeholder {
     cursor: pointer;
 }
 
-/* 16.4 Doughnut-diagram */
+/* 12.4 Doughnut-diagram */
 
 .maaned-diagram-container {
     position: relative;
@@ -1112,7 +1108,7 @@ input::placeholder {
     margin: 5px 0 0;
 }
 
-/* 16.5 Kategorioversigt */
+/* 12.5 Kategorioversigt */
 
 #maanedDiagramKategorier {
     display: flex;
@@ -1139,7 +1135,7 @@ input::placeholder {
     margin-left: auto;
 }
 
-/* 16.6 Planlagt vs. faktisk */
+/* 12.6 Planlagt vs. faktisk */
 
 #budgetSammenligning {
     display: flex;
@@ -1190,7 +1186,7 @@ input::placeholder {
     transition: width 0.3s;
 }
 
-/* 16.7 Overskredet budget */
+/* 12.7 Overskredet budget */
 
 .budgetbjaelke-fyld.overskredet {
     background-color: #a34343;
@@ -1202,9 +1198,9 @@ input::placeholder {
     margin: 0;
 }
 
-/* 17. OPSPARING */
+/* 13. OPSPARING */
 
-/* 17.1 Sidens layout */
+/* 13.1 Sidens layout */
 
 .opsparing {
     padding: 30px 40px;
@@ -1218,7 +1214,7 @@ input::placeholder {
     margin: 0;
 }
 
-/* 17.2 Samlet opsparing */
+/* 13.2 Samlet opsparing */
 
 .samlet-opsparing {
     background-color: white;
@@ -1245,7 +1241,7 @@ input::placeholder {
     font-weight: 700;
 }
 
-/* 17.3 Placering af opsparingskort */
+/* 13.3 Placering af opsparingskort */
 
 .opsparingsmaal-container {
     display: grid;
@@ -1258,7 +1254,7 @@ input::placeholder {
     display: contents;
 }
 
-/* 17.4 Opsparingskort */
+/* 13.4 Opsparingskort */
 
 .opsparingskort,
 .nyt-opsparingsmaal {
@@ -1280,7 +1276,7 @@ input::placeholder {
     margin: 0 0 20px;
 }
 
-/* 17.5 Inputfelter og knapper */
+/* 13.5 Inputfelter og knapper */
 
 .opsparing-felt {
     display: flex;
@@ -1334,7 +1330,7 @@ input::placeholder {
     background-color: #243728;
 }
 
-/* 17.6 Individuelle progressbars */
+/* 13.6 Individuelle progressbars */
 
 .opsparingskort .opsparingsbeloeb {
     font-size: 20px;
@@ -1365,7 +1361,7 @@ input::placeholder {
     transition: width 0.3s ease;
 }
 
-/* 17.7 Responsivt design */
+/* 13.7 Responsivt design */
 
 @media (max-width: 1000px) {
 
@@ -1387,7 +1383,7 @@ input::placeholder {
 
 }
 
-/* 17.8 Knapper til opsparingsmål */
+/* 13.8 Knapper til opsparingsmål */
 
 /* Tilføj opsparing */
 
@@ -1431,7 +1427,7 @@ input::placeholder {
 }
 
 
-/* Login popup */
+/* 14. LOGIN-POPUP */
 .loginPopup {
     display: none;
     position: fixed;
@@ -1456,7 +1452,7 @@ input::placeholder {
     position: relative;
 }
 
-/* 18.3 Overskrift */
+/* 14.1 Overskrift */
 
 .popupIndhold h2 {
     font-family: 'Playfair Display', serif;
@@ -1466,7 +1462,7 @@ input::placeholder {
     margin: 0 0 10px;
 }
 
-/* 18.5 Labels og inputfelter */
+/* 14.2 Labels og inputfelter */
 
 .popupIndhold input[type="text"],
 .popupIndhold input[type="password"] {
@@ -1482,7 +1478,7 @@ input::placeholder {
     color: #243728;
 }
 
-/* 18.6 Loginknap */
+/* 14.3 Loginknap */
 
 .popupIndhold button:not(.lukPopup) {
     width: 100%;
@@ -1515,7 +1511,7 @@ input::placeholder {
     color: #243728;
 }
 
-/* 18.8 Slogan nederst i loginboksen */
+/* 14.4 Slogan nederst i loginboksen */
 
 .popupIndhold .loginSlogan {
     border-top: 1px solid #d8dfd3;
