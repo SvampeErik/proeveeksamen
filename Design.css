@@ -1572,11 +1572,11 @@ button:hover {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.132);
 }
 
 .popupIndhold {
-    background-color: white;
+    background-color: rgb(98, 197, 98);
     margin: 10% auto;
     padding: 30px;
     width: 300px;
