@@ -752,6 +752,46 @@ input::placeholder {
     color: #a34343;
 }
 
+/* Samlet overblik over mellemværender */
+
+.regning-fordeling > p {
+    color: #879b83;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.regning-fordeling .fordeling-raekke {
+    background-color: #f3f0e9;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: none;
+}
+
+.regning-fordeling .regning-resultat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-top: 1px solid #d8dfd3;
+    padding-top: 20px;
+    margin-top: auto;
+}
+
+.regning-resultat p {
+    font-size: 14px;
+    color: #879b83;
+}
+
+#regningTotal,
+.regning-tilgode {
+    color: #405544;
+}
+
+#samletGaeld,
+.regning-gaeld {
+    color: #a34343;
+}
+
 @media (hover: none) {
     .slet-kontakt {
         opacity: 1;

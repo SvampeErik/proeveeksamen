@@ -1056,60 +1056,107 @@ if (document.querySelector(".delregning")) {
         return raekke;
     }
 
-    // 7.12 Viser fordelingen af regningen
+    // 7.12 Viser brugerens samlede mellemværender
 
     function renderFordeling() {
 
-        let beloeb = Number(regningBeloeb.value);
-        let deltagere = valgteDeltagere();
-        let betaler = regningBetaler.value;
+        let mellemvaerender = new Map();
 
-        // Nulstiller den tidligere fordeling
+        // Gennemgår alle gemte regninger
+        for (const regning of regninger) {
+
+            let fordeling = beregnFordeling(
+                regning.beloeb,
+                regning.deltagere,
+                regning.betaler
+            );
+
+            for (const betaling of fordeling) {
+
+                let beloeb = Math.round(betaling.beloeb * 100);
+
+                // Hvis en kontakt skylder brugeren penge
+                if (betaling.til === "Mig") {
+
+                    let navn = betaling.fra;
+
+                    mellemvaerender.set(
+                        navn,
+                        (mellemvaerender.get(navn) || 0) + beloeb
+                    );
+                }
+
+                // Hvis brugeren skylder en kontakt penge
+                if (betaling.fra === "Mig") {
+
+                    let navn = betaling.til;
+
+                    mellemvaerender.set(
+                        navn,
+                        (mellemvaerender.get(navn) || 0) - beloeb
+                    );
+                }
+            }
+        }
+
+        // Nulstiller oversigten
         fordelingsListe.innerHTML = "";
 
-        regningTotal.textContent = "0";
-        regningTotal.className = "";
+        let samletTilgode = 0;
+        let samletGaeld = 0;
 
-        regningStatus.textContent =
-            "Samlet tilgodehavende";
+        // Viser det samlede mellemværende for hver kontakt
+        for (const [navn, beloeb] of mellemvaerender) {
 
-        // Kontrollerer at oplysningerne er gyldige
-        if (
-            !Number.isFinite(beloeb) ||
-            beloeb <= 0 ||
-            deltagere.length < 2 ||
-            !deltagere.includes(betaler)
-        ) {
+            if (beloeb === 0) {
+                continue;
+            }
+
+            let raekke = document.createElement("div");
+            raekke.className = "fordeling-raekke";
+
+            let tekst = document.createElement("span");
+            let sum = document.createElement("span");
+
+            sum.className = "fordeling-beloeb";
+
+            if (beloeb > 0) {
+
+                tekst.textContent = navn + " skylder dig";
+                sum.classList.add("regning-tilgode");
+
+                samletTilgode += beloeb;
+
+            } else {
+
+                tekst.textContent = "Du skylder " + navn;
+                sum.classList.add("regning-gaeld");
+
+                samletGaeld += Math.abs(beloeb);
+            }
+
+            sum.textContent =
+                formaterBeloeb(Math.abs(beloeb) / 100) + " kr.";
+
+            raekke.appendChild(tekst);
+            raekke.appendChild(sum);
+
+            fordelingsListe.appendChild(raekke);
+        }
+
+        // Vises hvis brugeren ikke har nogen mellemværender
+        if (fordelingsListe.children.length === 0) {
 
             fordelingsListe.textContent =
-                "Indtast et beløb og vælg mindst to deltagere.";
-
-            return;
+                "Du har ingen udestående mellemværender.";
         }
 
-        let fordeling = beregnFordeling(
-            beloeb,
-            deltagere,
-            betaler
-        );
-
-        // Viser hver deltagers betaling
-        for (const betaling of fordeling) {
-
-            fordelingsListe.appendChild(
-                opretFordelingsRaekke(betaling)
-            );
-        }
-
-        // Viser brugerens samlede resultat
-        let resultat = beregnRegningResultat(fordeling);
-
-        regningStatus.textContent = resultat.status;
-
+        // Viser samlet gæld og tilgodehavende
         regningTotal.textContent =
-            formaterBeloeb(resultat.beloeb);
+            formaterBeloeb(samletTilgode / 100) + " kr.";
 
-        regningTotal.className = resultat.klasse;
+        document.getElementById("samletGaeld").textContent =
+            formaterBeloeb(samletGaeld / 100) + " kr.";
     }
 
     // 7.13 Opdaterer fordelingen automatisk
@@ -1187,7 +1234,9 @@ if (document.querySelector(".delregning")) {
 
     function renderRegninger() {
 
-        regningsliste.innerHTML = "";
+    renderFordeling();
+
+    regningsliste.innerHTML = "";
 
         if (regninger.length === 0) {
 

@@ -125,27 +125,35 @@
 
             <!-- 2.2 Fordeling af regningen -->
 
-            <section class="regning-fordeling">
+                <!-- 2.2 Samlet overblik over mellemværender -->
 
-                <h2>Fordeling af regningen</h2>
+                <section class="regning-fordeling">
 
-                <!-- Fordelingen beregnes og vises i JavaScript -->
+                    <h2>Samlet overblik</h2>
 
-                <div id="fordelingsListe">
-                    <p>Indtast et beløb og vælg deltagere.</p>
-                </div>
+                    <p>Dine samlede mellemværender</p>
 
-                <!-- Viser brugerens gæld eller tilgodehavende -->
+                    <!-- Mellemværender beregnes og vises i JavaScript -->
 
-                <div class="regning-resultat">
+                    <div id="fordelingsListe"></div>
 
-                    <p id="regningStatus">Samlet tilgodehavende</p>
+                    <!-- Viser brugerens samlede gæld og tilgodehavende -->
 
-                    <h3><span id="regningTotal">0</span> kr.</h3>
+                    <div class="regning-resultat">
 
-                </div>
+                        <div>
+                            <p id="regningStatus">Samlet tilgodehavende</p>
+                            <h3 id="regningTotal">0 kr.</h3>
+                        </div>
 
-            </section>
+                        <div>
+                            <p>Samlet gæld</p>
+                            <h3 id="samletGaeld">0 kr.</h3>
+                        </div>
+
+                    </div>
+
+                </section>
 
         </div>
 
