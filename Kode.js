@@ -1,16 +1,36 @@
 // 1. VARIABLE OG DATA
 
-// Henter gemte transaktioner fra localStorage
-let transaktioner = JSON.parse(localStorage.getItem("transaktioner")) || [];
+let transaktioner;
+let budgetKategorier;
 
-// Henter gemte budgetkategorier
-let budgetKategorier =
-    JSON.parse(localStorage.getItem("budgetKategorier")) || [];
+function hentPoster() {
+    transaktioner = JSON.parse(
+        localStorage.getItem("transaktioner")
+    ) || [];
+
+    budgetKategorier = JSON.parse(
+        localStorage.getItem("budgetKategorier")
+    ) || [];
+}
+
+hentPoster();
 
 // Variable til budgettet
 let indtaegter = 0;
 let udgifter = 0;
 let raadighed = 0;
+
+function erAendret(noegle, liste) {
+    const gemt = localStorage.getItem(noegle) || "[]";
+
+    if (gemt === JSON.stringify(liste)) return false;
+
+    if (confirm("Listen er ændret. Genindlæs og prøv igen?")) {
+        location.reload();
+    }
+
+    return true;
+}
 
 // 2. FUNKTIONER TIL BUDGETTET
 
@@ -36,6 +56,10 @@ function hentAktueltBudget() {
 
 // Fælles beregning af budgettets beløb
 
+function iOere(kroner) {
+    return Math.round(kroner * 100);
+}
+
 function beregnBudgettal(kategorier) {
 
     let planlagteIndtaegter = 0;
@@ -49,8 +73,8 @@ function beregnBudgettal(kategorier) {
 
     for (const kategori of kategorier) {
 
-        let planlagt = Number(kategori.planlagtBeloeb);
-        let faktisk = Number(kategori.faktiskBeloeb);
+        let planlagt = iOere(kategori.planlagtBeloeb);
+        let faktisk = iOere(kategori.faktiskBeloeb);
 
         // Behandler opsparing separat
 
@@ -87,24 +111,22 @@ function beregnBudgettal(kategorier) {
 
     // Håndterer hævning af tidligere måneders opsparing
 
-    let tilbagefoertePenge = Math.max(0, -nettoOpsparing);
+let tilbagefoertePenge = Math.max(0, -nettoOpsparing);
 
-    return {
+return {
+    planlagteIndtaegter: planlagteIndtaegter / 100,
+    faktiskeIndtaegter: faktiskeIndtaegter / 100,
+    planlagteUdgifter: planlagteUdgifter / 100,
+    faktiskeUdgifter: faktiskeUdgifter / 100,
+    nettoOpsparing: nettoOpsparing / 100,
 
-        planlagteIndtaegter: planlagteIndtaegter,
-        faktiskeIndtaegter: faktiskeIndtaegter,
+    planlagtRaadighed:
+        (planlagteIndtaegter - planlagteUdgifter) / 100,
 
-        planlagteUdgifter: planlagteUdgifter,
-        faktiskeUdgifter: faktiskeUdgifter,
-
-        nettoOpsparing: nettoOpsparing,
-
-        planlagtRaadighed:
-            planlagteIndtaegter - planlagteUdgifter,
-
-        faktiskRaadighed:
-            faktiskeIndtaegter - faktiskeUdgifter + tilbagefoertePenge
-    };
+    faktiskRaadighed:
+        (faktiskeIndtaegter - faktiskeUdgifter +
+            tilbagefoertePenge) / 100
+};
 }
 
 // 2.2 Beregner og viser budgettet
@@ -242,12 +264,13 @@ function samlUdgiftskategorier(budget) {
 
         } else {
 
-            samledeKategorier.push({
+          samledeKategorier.push({
 
-                navn: "Opsparing",
-                planlagtBeloeb: 0,
-                faktiskBeloeb: nettoOpsparing
-            });
+            navn: "Opsparing",
+            opsparingspostering: true,
+            planlagtBeloeb: 0,
+            faktiskBeloeb: nettoOpsparing
+        });
         }
     }
 
@@ -340,6 +363,8 @@ function renderUdgiftsdiagram() {
 
     // 5.1 Opretter cirkeldiagrammet
 
+    if (typeof Chart !== "undefined") {
+
     udgiftsChart = new Chart(ctx, {
 
         type: "pie",
@@ -374,6 +399,11 @@ function renderUdgiftsdiagram() {
             }
         }
     });
+
+    } else {
+    diagram.hidden = true;
+    kategoriListe.textContent = "Viser beløb uden diagram.";
+}
 
     // 5.2 Kategorioversigt under diagrammet
 
@@ -561,6 +591,7 @@ if (document.querySelector(".mitbudget")) {
             // Rød tekst hvis en udgift overstiger budgettet
 
             if (
+                !kategori.opsparingspostering && 
                 kategori.type === "udgift" &&
                 kategori.faktiskBeloeb > kategori.planlagtBeloeb
             ) {
@@ -618,8 +649,8 @@ if (document.querySelector(".mitbudget")) {
         let type = kategoriType.value;
         let navn = kategoriNavn.value.trim();
 
-        let planlagt = Number(planlagtBeloeb.value);
-        let faktisk = Number(faktiskBeloeb.value);
+        let planlagt = planlagtBeloeb.valueAsNumber;
+        let faktisk = faktiskBeloeb.valueAsNumber;
 
         // Kontrollerer brugerens oplysninger
 
@@ -651,6 +682,8 @@ if (document.querySelector(".mitbudget")) {
         };
 
         // Tilføjer kategorien til arrayet
+
+        hentPoster();
 
         budgetKategorier.push(kategori);
 
@@ -689,6 +722,8 @@ if (document.querySelector(".mitbudget")) {
         }
 
         // Beholder alle andre kategorier
+
+        hentPoster();
 
         budgetKategorier = budgetKategorier.filter(function (kategori) {
 
@@ -859,6 +894,7 @@ if (document.querySelector(".delregning")) {
         });
 
         // Fjerner kontakten fra arrayet
+        if (erAendret("kontakter", kontakter)) return;
         kontakter = kontakter.filter(function (kontakt) {
             return kontakt !== navn;
         });
@@ -911,6 +947,7 @@ if (document.querySelector(".delregning")) {
         }
 
         // Undgår at den samme kontakt tilføjes flere gange
+        if (erAendret("kontakter", kontakter)) return;
         let findes = kontakter.some(function (kontakt) {
             return kontakt.toLowerCase() === navn.toLowerCase();
         });
@@ -1214,6 +1251,7 @@ if (document.querySelector(".delregning")) {
         };
 
         // Tilføjer regningen til arrayet
+        if (erAendret("regninger", regninger)) return;
         regninger.push(regning);
 
         localStorage.setItem(
@@ -1338,6 +1376,7 @@ if (document.querySelector(".delregning")) {
         }
 
         // Beholder alle andre regninger
+        if (erAendret("regninger", regninger)) return;
         regninger = regninger.filter(function (regning) {
             return regning.id !== id;
         });
@@ -1596,8 +1635,8 @@ function hentMaanedensUdgifter() {
 
         for (const kategori of udgifter) {
 
-            let planlagt = Number(kategori.planlagtBeloeb);
-            let faktisk = Number(kategori.faktiskBeloeb);
+            let planlagt = iOere(kategori.planlagtBeloeb) / 100;
+            let faktisk = iOere(kategori.faktiskBeloeb) / 100;
 
             let forskel = faktisk - planlagt;
 
@@ -1637,6 +1676,14 @@ function hentMaanedensUdgifter() {
 
             info.appendChild(navn);
             info.appendChild(beloeb);
+
+            if (kategori.opsparingspostering) {
+            beloeb.textContent = "Netto opsparet " +
+            formaterMaanedsBeloeb(faktisk);
+            container.appendChild(info);
+            budgetSammenligning.appendChild(container);
+            continue;
+            }
 
             // Opretter budgetbjælken
 
@@ -1789,6 +1836,8 @@ function registrerOpsparing(maal, beloeb, type) {
 
     // Tilføjer kategorien til Mit budget
 
+    hentPoster();
+    
     budgetKategorier.push(kategori);
 
     // Opretter en postering
@@ -1868,6 +1917,7 @@ if (document.querySelector(".dashboard.opsparing")) {
             }
 
             // Tilføjer det nye mål til arrayet
+            if (erAendret("opsparingsmaalListe", maalene)) return;
 
             maalene.push({
 
@@ -1906,6 +1956,7 @@ function flytPenge(maal, input, type) {
 
     // Kontrollerer at brugeren ikke hæver for meget
 
+    if (erAendret("opsparingsmaalListe", maalene)) return;
     if (type === "indtægt" && beloeb > maal.opsparet) {
 
         alert("Du kan ikke hæve mere end du har sparet op.");
@@ -1967,7 +2018,12 @@ function sletMaal(maal) {
         return;
     }
 
+    if (erAendret("opsparingsmaalListe", maalene)) return;
+
     // Fjerner målets posteringer
+
+    hentPoster();
+
 
     transaktioner = transaktioner.filter(function (transaktion) {
 
